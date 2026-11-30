@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android TV launcher banner (320x180dp). Placeholder art: Star of David on navy. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <path
+        android:fillColor="#0B2545"
+        android:pathData="M0,0h320v180h-320z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#F4D35E"
+        android:strokeWidth="6"
+        android:strokeLineJoin="round"
+        android:pathData="M160,40 L203.3,115 L116.7,115 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#F4D35E"
+        android:strokeWidth="6"
+        android:strokeLineJoin="round"
+        android:pathData="M160,140 L116.7,65 L203.3,65 Z" />
+    <path
+        android:fillColor="#E63946"
+        android:pathData="M0,164h320v16h-320z" />
+</vector>

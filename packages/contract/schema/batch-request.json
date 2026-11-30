@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "docs": {
+      "minItems": 1,
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "settings",
+              "content",
+              "wizard"
+            ]
+          },
+          "ifMatch": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "schemaVersion": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "data": {}
+        },
+        "required": [
+          "name",
+          "schemaVersion",
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "docs"
+  ],
+  "additionalProperties": false,
+  "title": "batch-request",
+  "x-luach-rules": [
+    "each document name at most once"
+  ]
+}

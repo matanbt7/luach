@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "clientNow": {
+          "type": "integer",
+          "minimum": 1577836800000,
+          "maximum": 4102444800000
+        },
+        "rttMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "clientNow"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "adjustMs": {
+          "type": "integer",
+          "minimum": -86400000,
+          "maximum": 86400000
+        }
+      },
+      "required": [
+        "adjustMs"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "title": "time-request",
+  "x-luach-rules": []
+}

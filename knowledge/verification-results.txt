@@ -1,0 +1,37 @@
+[OK ] Hebrew date conversion 1900-2150 (hebcal vs pyluach vs convertdate): 91676 checked, 0 mismatches
+[OK ] Parsha every Shabbat 5660-5910 Israel (hebcal vs pyluach): 13099 checked, 0 mismatches
+[OK ] Parsha every Shabbat 5660-5910 Diaspora (hebcal vs pyluach): 13099 checked, 0 mismatches
+[OK ] Molad 5700-5900 (hebcal vs first-principles BaHaRaD): 2486 checked, 0 mismatches
+[OK ] Fasts + Yom Tov days 5700-5900 Israel (hebcal vs pyluach): 2412 checked, 0 mismatches
+[OK ] Fasts + Yom Tov days 5700-5900 Diaspora (hebcal vs pyluach): 3417 checked, 0 mismatches
+
+ALL CHECKS PASSED
+
+Max abs difference (seconds) over 2027, hebcal vs kosher-zmanim:
+  Jerusalem | alos 16.1                    1.0
+  Jerusalem | misheyakir 11.5              1.0
+  Jerusalem | sunrise                      1.0
+  Jerusalem | sof zman shma GRA            1.0
+  Jerusalem | sof zman shma MGA            1.0
+  Jerusalem | sof zman tfila GRA           1.0
+  Jerusalem | chatzot                      26.3
+  Jerusalem | mincha gedola                1.0
+  Jerusalem | mincha ketana                1.0
+  Jerusalem | plag                         1.0
+  Jerusalem | sunset                       1.0
+  Jerusalem | tzeit 8.5                    1.0
+  Tel Aviv | alos 16.1                     1.0
+
+ok 1 - Hebrew date flips after sunset
+ok 2 - Chanukah: Al HaNissim only from the night of 25 Kislev; candles on the evening of 24 Kislev
+ok 3 - Tal uMatar Diaspora: Maariv Dec 4, or Dec 5 before a civil leap year
+ok 4 - Tal uMatar Israel: from Maariv of 7 Cheshvan
+ok 5 - Mashiv HaRuach window with Musaf notes
+ok 6 - Aneinu on fasts but not Ta'anit Bechorot
+ok 7 - Purim: Al HaNissim on 14 Adar, Jerusalem on 15 Adar (Adar II in a leap year)
+ok 8 - Shabbat Mevarchim Tevet 5787: 2 days Rosh Chodesh + molad
+ok 9 - Omer text by nusach, next day at night
+ok 10 - Haftarah: Sephardi differs on Shekalim
+ok 11 - Invariants for 5770-5810, Israel and Diaspora
+# pass 11
+# fail 0

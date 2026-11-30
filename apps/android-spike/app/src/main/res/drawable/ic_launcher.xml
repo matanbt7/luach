@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Placeholder launcher icon (vector, so no mipmap densities are needed). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#0B2545"
+        android:pathData="M0,0h48v48h-48z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#F4D35E"
+        android:strokeWidth="2.5"
+        android:strokeLineJoin="round"
+        android:pathData="M24,8 L37.9,32 L10.1,32 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#F4D35E"
+        android:strokeWidth="2.5"
+        android:strokeLineJoin="round"
+        android:pathData="M24,40 L10.1,16 L37.9,16 Z" />
+</vector>

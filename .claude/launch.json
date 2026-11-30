@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "board",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "-w", "@luach/web"],
+      "port": 5178
+    },
+    {
+      "name": "selftest",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8790", "--bind", "127.0.0.1", "--directory", "lab/selftest/dist"],
+      "port": 8790
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>לוח – ספייק טלוויזיה</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="spike.css">
+<style>
+  /* Sized for a 16:9 TV in vw units, with ~3% overscan-safe margins. */
+  html { font-size: 1.15vw; }
+  body { height: 100vh; overflow: hidden; padding: 2.5vh 3vw; }
+  .layout {
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 0.8fr;
+    grid-template-rows: auto 1fr 1fr;
+    gap: 1.2rem;
+  }
+  header {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  header h1 { margin: 0; font-size: 1.6rem; color: var(--accent); }
+  header .status { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .panel { padding: 1rem 1.3rem; overflow: hidden; }
+  .panel h2 { margin: 0 0 0.6rem; font-size: 1.1rem; color: var(--muted); font-weight: 600; }
+
+  #clockPanel { display: flex; flex-direction: column; justify-content: center; }
+  #clock {
+    font-size: 8.5vw;
+    line-height: 1;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    direction: ltr;
+    text-align: right;
+  }
+  #gregDate { font-size: 1.6rem; margin-top: 0.6rem; }
+  #hebDate { font-size: 1.6rem; color: var(--accent); }
+  .uptimes { margin-top: 1rem; font-size: 1.05rem; }
+
+  #infoPanel dl.kv { font-size: 0.82rem; gap: 0.15em 1em; }
+
+  #qrPanel { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  #qr { width: 100%; max-width: 15vw; aspect-ratio: 1 / 1; background: #fff; border-radius: 8px; }
+  #qr svg { width: 100%; height: 100%; display: block; }
+  #qrUrl { margin-top: 0.5rem; font-size: 1rem; direction: ltr; }
+
+  #selftestPanel .result { font-size: 1.4rem; margin: 0.4rem 0 0.8rem; }
+  #selftestPanel .actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+  #eventsPanel { grid-column: 2 / -1; }
+  #eventsPanel ul.events { font-size: 0.9rem; height: calc(100% - 2rem); overflow: hidden; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <header>
+    <h1>לוח בית הכנסת · ספייק טלוויזיה</h1>
+    <div class="status">
+      <span class="pill" id="pillServer">שרת: …</span>
+      <span class="pill" id="pillSse">SSE: …</span>
+      <span class="pill" id="pillBeat">דופק: …</span>
+    </div>
+  </header>
+
+  <section class="panel" id="clockPanel" aria-label="שעון">
+    <div id="clock">--:--:--</div>
+    <div id="gregDate">…</div>
+    <div id="hebDate">…</div>
+    <dl class="kv uptimes">
+      <dt>זמן מאז אתחול המכשיר</dt><dd id="bootUptime" dir="ltr">—</dd>
+      <dt>זמן מאז טעינת הדף</dt><dd id="pageUptime" dir="ltr">—</dd>
+      <dt>אזור זמן (JS / Android)</dt><dd id="tz" dir="ltr">—</dd>
+    </dl>
+  </section>
+
+  <section class="panel" id="infoPanel" aria-label="פרטי מכשיר">
+    <h2>מכשיר</h2>
+    <dl class="kv" id="info"><dt>טוען…</dt><dd></dd></dl>
+  </section>
+
+  <section class="panel" id="qrPanel" aria-label="חיבור טלפון">
+    <h2>סרקו מהטלפון (אותה רשת)</h2>
+    <div id="qr"></div>
+    <div id="qrUrl" class="mono">—</div>
+  </section>
+
+  <section class="panel" id="selftestPanel" aria-label="בדיקה עצמית">
+    <h2>בדיקה עצמית של המנוע ב-WebView</h2>
+    <div class="result" id="selftestResult">טוען…</div>
+    <div class="muted" id="selftestMeta"></div>
+    <div class="actions" style="margin-top:0.8rem">
+      <button id="btnSelftest" autofocus>הרץ בדיקה עצמית</button>
+      <button id="btnSelftestExample" class="secondary">הרץ עם bundle לדוגמה</button>
+      <button id="btnReload" class="secondary">רענן לוח</button>
+    </div>
+  </section>
+
+  <section class="panel" id="eventsPanel" aria-label="אירועים">
+    <h2>אירועי אתחול / הפעלה (החדש למעלה)</h2>
+    <ul class="events" id="events"></ul>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="qr.js"></script>
+<script src="common.js"></script>
+<script>
+(function () {
+  'use strict';
+  var S = window.Spike;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var info = null;        // last /api/info
+  var infoAtPerf = 0;     // performance.now() when it arrived
+  var qrUrl = null;
+
+  // ---------------------------------------------------------------- clock
+  var hebFmt = null;
+  try {
+    var f = new Intl.DateTimeFormat('he-IL-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric' });
+    if (f.resolvedOptions().calendar === 'hebrew') hebFmt = f;
+  } catch (e) { /* no ICU hebrew calendar */ }
+
+  function tick() {
+    var d = new Date();
+    $('clock').textContent = S.pad2(d.getHours()) + ':' + S.pad2(d.getMinutes()) + ':' + S.pad2(d.getSeconds());
+    try {
+      $('gregDate').textContent = d.toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    } catch (e) {
+      $('gregDate').textContent = d.toDateString();
+    }
+    $('hebDate').textContent = hebFmt ? hebFmt.format(d) : 'לוח עברי ב-Intl: לא נתמך ב-WebView הזה';
+    $('pageUptime').textContent = S.fmtDuration(performance.now());
+    if (info) $('bootUptime').textContent = S.fmtDuration(info.elapsedRealtime + (performance.now() - infoAtPerf));
+  }
+  tick();
+  setInterval(tick, 250);
+
+  // ---------------------------------------------------------------- device info + QR
+  function row(k, v, ltr) {
+    return '<dt>' + S.esc(k) + '</dt><dd' + (ltr ? ' dir="ltr"' : '') + '>' + v + '</dd>';
+  }
+
+  function yesNo(b) {
+    return b ? '<span class="ok">כן</span>' : '<span class="bad">לא</span>';
+  }
+
+  function renderInfo(i) {
+    var wv = i.webview || {};
+    var html = '';
+    html += row('דגם', S.esc(i.manufacturer + ' ' + i.model + (i.isFireTv ? ' (Fire TV)' : '')), true);
+    html += row('Android', S.esc(i.android.release + ' (SDK ' + i.android.sdk + ')'), true);
+    html += row('WebView', S.esc((wv.package || '?') + ' ' + (wv.version || '?')), true);
+    html += row('Chrome ב-UA', S.esc(S.chromeVersion() || '?'), true);
+    html += row('גרסת אפליקציה', S.esc(i.appVersion), true);
+    html += row('פורט', S.esc(i.port) + (String(i.port) !== location.port ? ' <span class="warn">(≠ ' + S.esc(location.port) + ')</span>' : ''), true);
+    html += row('כתובות LAN', S.esc((i.lanIps || []).join(', ') || 'אין'), true);
+    html += row('הרשאת חלון-על', yesNo(i.canDrawOverlays));
+    html += row('אפליקציית בית', yesNo(i.homeAliasEnabled));
+    html += row('מס׳ אתחולים', S.esc(i.bootCount), true);
+    html += row('שעון אוטומטי', i.autoTime === 1 ? yesNo(true) : yesNo(false));
+    html += row('זיכרון', S.esc(i.memory.availMb + ' / ' + i.memory.totalMb + ' MB'), true);
+    html += row('מזהה', S.esc(i.deviceId), true);
+    $('info').innerHTML = html;
+    $('tz').textContent = (Intl.DateTimeFormat().resolvedOptions().timeZone || '?') + ' / ' + i.timeZone;
+  }
+
+  function renderQr(i) {
+    var ip = i.lanIps && i.lanIps[0];
+    var url = ip ? 'http://' + ip + ':' + i.port + '/phone.html' : null;
+    if (url === qrUrl) return;
+    qrUrl = url;
+    if (!url) {
+      $('qr').innerHTML = '';
+      $('qrUrl').innerHTML = '<span class="bad">אין כתובת LAN (Wi-Fi/Ethernet)</span>';
+      return;
+    }
+    try {
+      $('qr').innerHTML = window.QR.toSvg(url, { border: 3 });
+    } catch (e) {
+      $('qr').textContent = 'QR error: ' + e.message;
+    }
+    $('qrUrl').textContent = url;
+  }
+
+  function setPill(id, text, ok) {
+    var el = $(id);
+    el.textContent = text;
+    el.className = 'pill ' + (ok ? 'ok' : 'bad');
+  }
+
+  function loadInfo() {
+    return S.api('/api/info').then(function (i) {
+      info = i;
+      infoAtPerf = performance.now();
+      setPill('pillServer', 'שרת: פעיל', true);
+      renderInfo(i);
+      renderQr(i);
+      S.renderEvents($('events'), i.events, 14);
+    }).catch(function (e) {
+      setPill('pillServer', 'שרת: ' + e.message, false);
+    });
+  }
+  loadInfo();
+  setInterval(loadInfo, 30000);
+
+  // ---------------------------------------------------------------- self-test result
+  function loadSelftest() {
+    return S.api('/api/selftest-result', { allow404: true }).then(function (r) {
+      if (!r) {
+        $('selftestResult').innerHTML = '<span class="warn">לא הורצה עדיין</span>';
+        $('selftestMeta').textContent = '';
+        return;
+      }
+      var res = r.result || {};
+      var label;
+      if (r.status === 'pass') label = '<span class="ok">עבר ✓ ' + res.passed + ' / ' + (res.passed + res.failed) + '</span>';
+      else if (r.status === 'fail') label = '<span class="bad">נכשל ✗ ' + res.failed + ' כשלונות מתוך ' + (res.passed + res.failed) + '</span>';
+      else if (r.status === 'bundle-missing') label = '<span class="warn">bundle חסר (selftest-bundle.js)</span>';
+      else label = '<span class="bad">' + S.esc(r.status) + (r.error ? ': ' + S.esc(r.error) : '') + '</span>';
+      $('selftestResult').innerHTML = label;
+      $('selftestMeta').textContent =
+        'הורץ: ' + S.fmtDateTime(r.receivedAt) +
+        ' · Chrome ' + (S.chromeVersion(r.userAgent) || '?') +
+        (r.bundle ? ' · ' + r.bundle : '') +
+        (r.durationMs != null ? ' · ' + r.durationMs + ' ms' : '');
+    }).catch(function (e) {
+      $('selftestResult').textContent = 'שגיאה: ' + e.message;
+    });
+  }
+  loadSelftest();
+  setInterval(loadSelftest, 60000);
+
+  $('btnSelftest').addEventListener('click', function () { location.href = 'selftest.html'; });
+  $('btnSelftestExample').addEventListener('click', function () {
+    location.href = 'selftest.html?bundle=selftest-bundle.example.js';
+  });
+  $('btnReload').addEventListener('click', function () { location.reload(); });
+
+  // ---------------------------------------------------------------- SSE (proves streaming works)
+  var sseTicks = 0;
+  function startSse() {
+    if (typeof EventSource === 'undefined') { setPill('pillSse', 'SSE: לא נתמך', false); return; }
+    var es = new EventSource('/api/sse');
+    es.addEventListener('tick', function (ev) {
+      sseTicks++;
+      try {
+        var d = JSON.parse(ev.data);
+        setPill('pillSse', 'SSE: ' + sseTicks + ' · פער JS↔Android ' + (Date.now() - d.now) + ' ms', true);
+      } catch (e) { /* ignore */ }
+    });
+    es.onerror = function () { setPill('pillSse', 'SSE: מתחבר מחדש…', false); };
+  }
+  startSse();
+
+  // ---------------------------------------------------------------- heartbeat for the native watchdog
+  var beats = 0;
+  S.startHeartbeat('board', function (ok) {
+    if (ok) beats++;
+    setPill('pillBeat', ok ? 'דופק: ' + beats : 'דופק: נכשל', ok);
+  });
+
+  // ---------------------------------------------------------------- remote control
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2500);
+  }
+
+  var backCount = 0;
+  S.onTvBack(function () {
+    backCount++;
+    toast('התקבל tv-back (' + backCount + ') · 5 לחיצות תוך 3 שניות פותחות מסך אבחון');
+  });
+
+  // Minimal D-pad focus handling: arrows move between the buttons.
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('button'));
+  document.addEventListener('keydown', function (e) {
+    var dir = { ArrowLeft: 1, ArrowDown: 1, ArrowRight: -1, ArrowUp: -1 }[e.key]; // RTL: left = next
+    if (!dir) return;
+    var idx = buttons.indexOf(document.activeElement);
+    var next = buttons[(idx + dir + buttons.length) % buttons.length] || buttons[0];
+    next.focus();
+    e.preventDefault();
+  });
+  if (buttons[0]) buttons[0].focus();
+})();
+</script>
+</body>
+</html>

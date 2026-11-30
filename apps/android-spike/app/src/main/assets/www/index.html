@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ספייק טלוויזיה</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="spike.css">
+<script>
+  // Phones arriving at http://<lan-ip>:<port>/ go straight to the phone page.
+  if (location.hostname !== '127.0.0.1' && location.hostname !== 'localhost') {
+    location.replace('phone.html');
+  }
+</script>
+<style>
+  body { padding: 24px; }
+  a.btn { margin: 6px 0; display: block; max-width: 320px; text-align: center; }
+</style>
+</head>
+<body>
+<h1>Luach TV Spike</h1>
+<a class="btn" href="board.html">לוח (טלוויזיה)</a>
+<a class="btn secondary" href="phone.html">דף טלפון</a>
+<a class="btn secondary" href="selftest.html">בדיקה עצמית</a>
+<a class="btn secondary" href="/api/info">/api/info</a>
+</body>
+</html>

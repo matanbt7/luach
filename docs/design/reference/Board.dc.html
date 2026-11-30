@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>רכיב הלוח</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Suez+One&amp;family=David+Libre:wght@500;700&amp;family=Heebo:wght@500;700;800&amp;family=Rubik:wght@400;500;700;800&amp;family=Assistant:wght@400;600;800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div dir="rtl" style="position: relative; width: 1920px; height: 1080px; overflow: hidden; background: {{t.bg}}; color: {{t.text}}; font-family: {{t.body}}">
+
+  <sc-if value="{{o.woodframe}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 22px; padding: 6px; border-radius: 10px; background: {{t.frame}}">
+      <div style="width: 100%; height: 100%; border-radius: 6px; background: radial-gradient(ellipse at 50% 35%, #FFFAEE 0%, #F7ECD3 60%, #EEDDB8 100%)"></div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{o.curtains}}" hint-placeholder-val="{{ false }}">
+    <svg width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true" style="position: absolute; inset: 0">
+      <defs>
+        <linearGradient id="bdVelvet" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="{{t.c1}}"></stop><stop offset="0.18" stop-color="{{t.c2}}"></stop><stop offset="0.36" stop-color="{{t.c1}}"></stop>
+          <stop offset="0.55" stop-color="{{t.c2}}"></stop><stop offset="0.75" stop-color="{{t.c1}}"></stop><stop offset="1" stop-color="{{t.c2}}"></stop>
+        </linearGradient>
+      </defs>
+      <path d="M0 0 H330 C300 260 250 520 150 760 C120 830 96 900 90 1080 H0 Z" fill="url(#bdVelvet)"></path>
+      <path d="M1920 0 H1590 C1620 260 1670 520 1770 760 C1800 830 1824 900 1830 1080 H1920 Z" fill="url(#bdVelvet)"></path>
+      <path d="M0 0 H1920 V70 C1840 150 1700 150 1620 80 C1540 150 1400 150 1320 80 C1240 150 1100 150 1020 80 C960 130 960 130 900 80 C820 150 680 150 600 80 C520 150 380 150 300 80 C220 150 80 150 0 70 Z" fill="url(#bdVelvet)"></path>
+      <path d="M0 70 C80 150 220 150 300 80 C380 150 520 150 600 80 C680 150 820 150 900 80 C960 130 960 130 1020 80 C1100 150 1240 150 1320 80 C1400 150 1540 150 1620 80 C1700 150 1840 150 1920 70" fill="none" stroke="{{t.trim}}" stroke-width="10"></path>
+      <path d="M148 760 C190 740 230 740 262 770" fill="none" stroke="{{t.trim}}" stroke-width="12" stroke-linecap="round"></path>
+      <path d="M1772 760 C1730 740 1690 740 1658 770" fill="none" stroke="{{t.trim}}" stroke-width="12" stroke-linecap="round"></path>
+    </svg>
+  </sc-if>
+
+  <sc-if value="{{o.valance}}" hint-placeholder-val="{{ false }}">
+    <svg width="1920" height="170" viewBox="0 0 1920 170" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+      <defs>
+        <linearGradient id="bdSilver" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="#C9CFD8"></stop><stop offset="0.25" stop-color="#FFFFFF"></stop><stop offset="0.5" stop-color="#C9CFD8"></stop><stop offset="0.75" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#C9CFD8"></stop>
+        </linearGradient>
+      </defs>
+      <path d="M0 0 H1920 V60 C1840 140 1700 140 1620 70 C1540 140 1400 140 1320 70 C1240 140 1100 140 1020 70 C960 120 960 120 900 70 C820 140 680 140 600 70 C520 140 380 140 300 70 C220 140 80 140 0 60 Z" fill="url(#bdSilver)"></path>
+      <path d="M0 60 C80 140 220 140 300 70 C380 140 520 140 600 70 C680 140 820 140 900 70 C960 120 960 120 1020 70 C1100 140 1240 140 1320 70 C1400 140 1540 140 1620 70 C1700 140 1840 140 1920 60" fill="none" stroke="#8B95A3" stroke-width="5"></path>
+    </svg>
+  </sc-if>
+
+  <sc-if value="{{o.skyline}}" hint-placeholder-val="{{ false }}">
+    <svg width="1920" height="160" viewBox="0 0 1920 160" aria-hidden="true" style="position: absolute; left: 0; bottom: 60px">
+      <path fill="#C9A35A" opacity="0.45" d="M0 160 V110 H60 V90 H80 V110 H140 V80 H150 V70 H160 V80 H170 V110 H260 V96 H272 V110 H330 V88 H346 V110 H420 V60 H430 V20 H436 V0 H442 V20 H448 V60 H458 V110 H540 V100 C560 80 600 80 620 100 V110 H700 V92 H716 V110 H780 V78 H800 V110 H880 V80 C900 30 980 30 1000 80 V110 H1090 V88 H1104 V110 H1180 V100 C1196 86 1224 86 1240 100 V110 H1320 V56 H1330 V44 H1342 V56 H1352 V110 H1440 V92 H1456 V110 H1520 V84 H1540 V110 H1620 V100 C1640 82 1680 82 1700 100 V110 H1780 V90 H1796 V110 H1860 V96 H1872 V110 H1920 V160 Z"></path>
+    </svg>
+  </sc-if>
+
+  <sc-if value="{{o.columns}}" hint-placeholder-val="{{ false }}">
+    <svg width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true" style="position: absolute; inset: 0">
+      <defs>
+        <linearGradient id="bdCol" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="#C9A55E"></stop><stop offset="0.3" stop-color="#FBF3DC"></stop><stop offset="0.6" stop-color="#E7D3A0"></stop><stop offset="1" stop-color="#B38A3E"></stop>
+        </linearGradient>
+      </defs>
+      <rect x="34" y="40" width="130" height="40" rx="6" fill="url(#bdCol)"></rect>
+      <rect x="22" y="80" width="154" height="22" rx="4" fill="url(#bdCol)"></rect>
+      <rect x="48" y="102" width="102" height="890" fill="url(#bdCol)"></rect>
+      <path d="M66 110 V985 M84 110 V985 M102 110 V985 M120 110 V985 M138 110 V985" stroke="#B38A3E" stroke-width="2" opacity="0.6"></path>
+      <rect x="28" y="992" width="142" height="26" rx="4" fill="url(#bdCol)"></rect>
+      <rect x="18" y="1018" width="162" height="40" rx="6" fill="url(#bdCol)"></rect>
+      <rect x="1756" y="40" width="130" height="40" rx="6" fill="url(#bdCol)"></rect>
+      <rect x="1744" y="80" width="154" height="22" rx="4" fill="url(#bdCol)"></rect>
+      <rect x="1770" y="102" width="102" height="890" fill="url(#bdCol)"></rect>
+      <path d="M1788 110 V985 M1806 110 V985 M1824 110 V985 M1842 110 V985 M1860 110 V985" stroke="#B38A3E" stroke-width="2" opacity="0.6"></path>
+      <rect x="1750" y="992" width="142" height="26" rx="4" fill="url(#bdCol)"></rect>
+      <rect x="1740" y="1018" width="162" height="40" rx="6" fill="url(#bdCol)"></rect>
+    </svg>
+  </sc-if>
+
+  <sc-if value="{{o.tallit}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 0; right: 0; top: 0; height: 46px; display: flex; flex-direction: column; justify-content: center; gap: 6px; background: #FFFFFF">
+      <div style="height: 6px; background: #1D5FA8"></div><div style="height: 12px; background: #1D5FA8"></div><div style="height: 6px; background: #1D5FA8"></div>
+    </div>
+    <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 46px; display: flex; flex-direction: column; justify-content: center; gap: 6px; background: #FFFFFF">
+      <div style="height: 6px; background: #1D5FA8"></div><div style="height: 12px; background: #1D5FA8"></div><div style="height: 6px; background: #1D5FA8"></div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{o.olive}}" hint-placeholder-val="{{ false }}">
+    <svg width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true" style="position: absolute; inset: 0">
+      <g fill="#7C8A45" opacity="0.55">
+        <path d="M1920 0 C1800 40 1700 120 1640 230" fill="none" stroke="#6B7A3A" stroke-width="6"></path>
+        <ellipse cx="1840" cy="40" rx="34" ry="12" transform="rotate(-20 1840 40)"></ellipse>
+        <ellipse cx="1790" cy="70" rx="34" ry="12" transform="rotate(30 1790 70)"></ellipse>
+        <ellipse cx="1745" cy="100" rx="34" ry="12" transform="rotate(-35 1745 100)"></ellipse>
+        <ellipse cx="1705" cy="140" rx="34" ry="12" transform="rotate(40 1705 140)"></ellipse>
+        <ellipse cx="1672" cy="180" rx="34" ry="12" transform="rotate(-50 1672 180)"></ellipse>
+        <path d="M0 1080 C120 1040 220 960 280 850" fill="none" stroke="#6B7A3A" stroke-width="6"></path>
+        <ellipse cx="80" cy="1040" rx="34" ry="12" transform="rotate(-20 80 1040)"></ellipse>
+        <ellipse cx="130" cy="1010" rx="34" ry="12" transform="rotate(30 130 1010)"></ellipse>
+        <ellipse cx="175" cy="980" rx="34" ry="12" transform="rotate(-35 175 980)"></ellipse>
+        <ellipse cx="215" cy="940" rx="34" ry="12" transform="rotate(40 215 940)"></ellipse>
+        <ellipse cx="248" cy="900" rx="34" ry="12" transform="rotate(-50 248 900)"></ellipse>
+      </g>
+      <g fill="#4F5D2F" opacity="0.6"><circle cx="1760" cy="120" r="9"></circle><circle cx="1690" cy="200" r="9"></circle><circle cx="160" cy="960" r="9"></circle><circle cx="230" cy="880" r="9"></circle></g>
+    </svg>
+  </sc-if>
+
+  <sc-if value="{{o.bigarch}}" hint-placeholder-val="{{ false }}">
+    <svg width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true" style="position: absolute; inset: 0">
+      <path d="M360 1080 V520 C360 250 640 60 960 60 C1280 60 1560 250 1560 520 V1080" fill="none" stroke="#C99A3E" stroke-width="5" opacity="0.5"></path>
+      <path d="M390 1080 V524 C390 275 655 92 960 92 C1265 92 1530 275 1530 524 V1080" fill="none" stroke="#C99A3E" stroke-width="2" opacity="0.4"></path>
+      <rect x="0" y="0" width="1920" height="12" fill="#1E2747"></rect>
+      <rect x="0" y="12" width="1920" height="4" fill="#C99A3E"></rect>
+    </svg>
+  </sc-if>
+
+  <div style="position: absolute; inset: 0; box-sizing: border-box; padding: {{t.pad}}; display: flex; flex-direction: column; gap: 20px">
+
+    <header style="display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 28px">
+      <div style="justify-self: start; padding: {{t.frameW}}; border-radius: 18px; background: {{t.frame}}; box-shadow: {{t.shadow}}">
+        <div style="background: {{t.panel}}; border-radius: 14px; padding: 8px 30px; display: flex; flex-direction: column; align-items: center">
+          <span style="font-size: 28px; color: {{t.muted}}">{{h.day}}</span>
+          <span style="font-weight: 900; font-size: 42px; line-height: 1.1; color: {{t.text}}">{{h.date}}</span>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+        <span style="font-family: {{t.title}}; font-weight: {{t.tW}}; font-size: 50px; color: {{t.nameColor}}">בית הכנסת [שם]</span>
+        <span style="font-size: 24px; color: {{t.bgMuted}}">{{t.label}} · כפר סבא</span>
+      </div>
+      <div style="justify-self: end; padding: {{t.frameW}}; border-radius: 18px; background: {{t.frame}}; box-shadow: {{t.shadow}}">
+        <div style="background: {{t.panel}}; border-radius: 14px; padding: 8px 30px; display: flex; flex-direction: column; align-items: center; min-width: 200px">
+          <sc-if value="{{isMain}}" hint-placeholder-val="{{ true }}">
+            <span style="font-size: 28px; color: {{t.muted}}">{{h.shabbatTitle}}</span>
+            <span style="font-weight: 900; font-size: 42px; line-height: 1.1">{{h.shabbatName}}</span>
+          </sc-if>
+          <sc-if value="{{notMain}}" hint-placeholder-val="{{ false }}">
+            <span style="font-family: {{t.num}}; font-weight: 800; font-size: 64px; line-height: 1.15; color: {{t.accent}}">{{h.time}}</span>
+          </sc-if>
+        </div>
+      </div>
+    </header>
+
+    <div style="flex: 1; min-height: 0; display: flex">
+
+      <sc-if value="{{s.main}}" hint-placeholder-val="{{ true }}">
+        <div style="flex: 1; display: grid; grid-template-columns: 440px minmax(0, 1fr) 440px; gap: 30px">
+          <section style="display: flex; padding: {{t.frameW}}; border-radius: {{t.sideR}}; background: {{t.frame}}; box-shadow: {{t.shadow}}">
+            <div style="flex: 1; border-radius: {{t.sideR}}; background: {{t.panel}}; padding: {{t.sideTop}} 28px 20px 28px; display: flex; flex-direction: column; gap: 2px">
+              <h2 style="margin: 0 auto 10px auto; font-family: {{t.title}}; font-weight: {{t.tW}}; font-size: 34px; color: {{t.hFg}}; background: {{t.hBg}}; padding: 6px 30px; border-radius: {{t.hR}}; border: 3px solid {{t.hBorder}}">זמני התפילות</h2>
+              <sc-for list="{{d.week}}" as="r" hint-placeholder-count="4">
+                <div style="display: flex; justify-content: space-between; font-size: 34px; padding: 6px 0; border-bottom: 1px solid {{t.rowLine}}"><span>{{r.l}}</span><span style="font-family: {{t.num}}; font-weight: 700">{{r.v}}</span></div>
+              </sc-for>
+              <div style="margin: 12px auto 4px auto; font-family: {{t.title}}; font-weight: {{t.tW}}; font-size: 28px; color: {{t.accent}}">שבת קודש</div>
+              <sc-for list="{{d.shabbatShort}}" as="r" hint-placeholder-count="4">
+                <div style="display: flex; justify-content: space-between; font-size: 30px; padding: 4px 0"><span>{{r.l}}</span><span style="font-family: {{t.num}}; font-weight: 700">{{r.v}}</span></div>
+              </sc-for>
+            </div>
+          </section>
+          <section style="display: flex; padding: {{t.frameW}}; border-radius: {{t.archR}}; background: {{t.frame}}; box-shadow: {{t.shadow}}">
+            <div style="flex: 1; border-radius: {{t.archR}}; background: {{t.centerBg}}; color: {{t.centerFg}}; display: flex; flex-direction: column; align-items: center; padding: 70px 50px 26px 50px; gap: 14px">
+              <div style="font-family: {{t.num}}; font-weight: 800; font-size: 150px; line-height: 1; letter-spacing: 2px">{{h.time}}</div>
+              <div style="width: 70%; height: 4px; background: {{t.sep}}; opacity: 0.8"></div>
+              <div style="font-size: 30px; color: {{t.centerMuted}}">התפילה הבאה</div>
+              <div style="font-weight: 900; font-size: 60px; line-height: 1.1; text-align: center">{{h.next}}</div>
+              <div style="margin-top: auto; width: 100%; box-sizing: border-box; background: {{t.msgBg}}; color: {{t.msgFg}}; border-radius: 18px; border: 3px solid {{t.sep}}; padding: 16px 24px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center">
+                <span style="font-family: {{t.title}}; font-weight: {{t.tW}}; font-size: 30px; color: {{t.msgTitle}}">הודעות הקהילה</span>
+                <span style="font-size: 32px; line-height: 1.35">שיעור בגמרא אחרי ערבית ב׳ עם הרב [שם]</span>
+              </div>
+            </div>
+          </section>
+          <section style="display: flex; padding: {{t.frameW}}; border-radius: {{t.sideR}}; background: {{t.frame}}; box-shadow: {{t.shadow}}">
+            <div style="flex: 1; border-radius: {{t.sideR}}; background: {{t.panel}}; padding: {{t.sideTop}} 28px 20px 28px; display: flex; flex-direction: column; gap: 1px">
+              <h2 style="margin: 0 auto 10px auto; font-family: {{t.title}}; font-weight: {{t.tW}}; font-size: 34px; color: {{t.hFg}}; background: {{t.hBg}}; padding: 6px 30px; border-radius: {{t.hR}}; border: 3px solid {{t.hBorder}}">זמני היום</h2>
+              <sc-for list="{{d.zmanimShort}}" as="r" hint-placeholder-count="10">
+                <div style="display: flex; justify-content: space-between; font-size: 30px; padding: 5px 12px; margin: 0 -12px; border-radius: 10px; background: {{r.bg}}; font-weight: {{r.w}}"><span>{{r.l}}</span><span style="font-family: {{t.num}}; font-weight: 700">{{r.v}}</span></div>
+              </sc-for>
+            </div>
+          </section>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{s.zmanim}}" hint-placeholder-val="{{ false }}">
+        <section style="flex: 1; display: flex; padding: {{t.frameW}}; border-radius: {{t.panelR}}; background: {{t.frame}}; box-shadow: {{t.shadow}}">
+          <div style="flex: 1; border-radius: {{t.panelR}}; background: {{t.panel}}; padding: 26px 60px; display: flex; flex-direction: column; gap: 10px">
+            <h2 style="margin: 0 auto 10px auto; font-family: {{t.title}}; font-weight: {{t.tW}}; font-size: 44px; color: {{t.hFg}}; background: {{t.hBg}}; padding: 6px 40px; border-radius: {{t.hR}}; border: 3px solid {{t.hBorder}}">זמני היום</h2>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 90px; row-gap: 4px">
+              <sc-for list="{{d.zmanimAll}}" as="r" hint-placeholder-count="14">
+                <div style="display: flex; justify-content: space-between; font-size: 38px; padding: 6px 14px; border-radius: 10px; background: {{r.bg}}; font-weight: {{r.w}}; border-bottom: 1px solid {{t.rowLine}}"><span>{{r.l}}</span><span style="font-family: {{t.num}}; font-weight: 700">{{r.v}}</span></div>
+              </sc-for>
+            </div>
+            <div style="margin-top: auto; text-align: center; font-size: 26px; color: {{t.muted}}">הזמנים לפי שיטת הגר״א · השוו ללוח הרב</div>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{s.prayers}}" hint-placeholder-val="{{ false }}">
+        <div style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px">
+          <section style="display: flex; padding: {{t.frameW}}; border-radius: {{t.panelR}}; background: {{t.frame}}; box-shadow: {{t.shadow}}">
+            <div style="flex: 1; border-radius: {{t.panelR}}; background: {{t.panel}}; padding: 26px 50px; display: flex; flex-direction: column; gap: 8px">
+              <h2 style="margin: 0 auto 14px auto; font-family: {{t.title}}; font-weight: {{t.tW}}; font-size: 44px; color: {{t.hFg}}; background: {{t.hBg}}; padding: 6px 40px; border-radius: {{t.hR}}; border: 3px solid {{t.hBorder}}">תפילות חול</h2>
+              <sc-for list="{{d.weekFull}}" as="r" hint-placeholder-count="6">
+                <div style="display: flex; justify-content: space-between; font-size: 48px; padding: 8px 0; border-bottom: 1px solid {{t.rowLine}}"><span>{{r.l}}</span><span style="font-family: {{t.num}}; font-weight: 700">{{r.v}}</span></div>
+              </sc-for>
+            </div>
+          </section>
+          <section style="display: flex; padding: {{t.frameW}}; border-radius: {{t.panelR}}; background: {{t.frame}}; box-shadow: {{t.shadow}}">
+            <div style="flex: 1; border-radius: {{t.panelR}}; background: {{t.panel}}; padding: 26px 50px; display: flex; flex-direction: column; gap: 8px">
+              <h2 style="margin: 0 auto 14px auto; font-family: {{t.title}}; font-weight: {{t.tW}}; font-size: 44px; color: {{t.hFg}}; background: {{t.hBg}}; padding: 6px 40px; border-radius: {{t.hR}}; border: 3px solid {{t.hBorder}}">תפילות שבת</h2>
+              <sc-for list="{{d.shabbatFull}}" as="r" hint-placeholder-count="6">
+                <div style="display: flex; justify-content: space-between; font-size: 48px; padding: 8px 0; border-bottom: 1px solid {{t.rowLine}}"><span>{{r.l}}</span><span style="font-family: {{t.num}}; font-weight: 700">{{r.v}}</span></div>
+              </sc-for>
+            </div>
+          </section>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{s.shabbat}}" hint-placeholder-val="{{ false }}">
+        <div style="flex: 1; display: grid; grid-template-columns: 460px minmax(0, 1fr) 460px; gap: 30px">
+          <section style="display: flex; padding: {{t.frameW}}; border-radius: {{t.panelR}}; background: {{t.frame}}; box-shadow: {{t.shadow}}">
+            <div style="flex: 1; border-radius: {{t.panelR}}; background: {{t.panel}}; padding: 22px 30px; display: flex; flex-direction: column; gap: 4px">
+              <h2 style="margin: 0 auto 10px auto; font-family: {{t.title}}; font-weight: {{t.tW}}; font-size: 36px; color: {{t.hFg}}; background: {{t.hBg}}; padding: 6px 30px; border-radius: {{t.hR}}; border: 3px solid {{t.hBorder}}">זמני השבת</h2>
+              <sc-for list="{{d.shabbatTimes}}" as="r" hint-placeholder-count="6">
+                <div style="display: flex; justify-content: space-between; font-size: 36px; padding: 8px 12px; margin: 0 -12px; border-radius: 10px; background: {{r.bg}}; font-weight: {{r.w}}"><span>{{r.l}}</span><span style="font-family: {{t.num}}; font-weight: 700">{{r.v}}</span></div>
+              </sc-for>
+            </div>
+          </section>
+          <section style="display: flex; padding: {{t.frameW}}; border-radius: {{t.archR}}; background: {{t.frame}}; box-shadow: {{t.shadow}}">
+            <div style="flex: 1; border-radius: {{t.archR}}; background: {{t.centerBg}}; color: {{t.centerFg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 50px 30px 50px; gap: 12px; text-align: center">
+              <div style="font-size: 32px; color: {{t.centerMuted}}">{{sh.titles}}</div>
+              <div style="font-family: {{t.title}}; font-weight: {{t.tW}}; font-size: 104px; line-height: 1">{{sh.name}}</div>
+              <div style="width: 60%; height: 4px; background: {{t.sep}}; opacity: 0.8; margin: 8px 0"></div>
+              <div style="font-size: 34px">{{sh.torah}}</div>
+              <div style="font-size: 34px">{{sh.maftir}}</div>
+              <div style="font-size: 36px; font-weight: 700">{{sh.haftara}}</div>
+            </div>
+          </section>
+          <section style="display: flex; padding: {{t.frameW}}; border-radius: {{t.panelR}}; background: {{t.frame}}; box-shadow: {{t.shadow}}">
+            <div style="flex: 1; border-radius: {{t.panelR}}; background: {{t.panel}}; padding: 22px 30px; display: flex; flex-direction: column; gap: 14px; text-align: center">
+              <h2 style="margin: 0 auto 6px auto; font-family: {{t.title}}; font-weight: {{t.tW}}; font-size: 36px; color: {{t.hFg}}; background: {{t.hBg}}; padding: 6px 30px; border-radius: {{t.hR}}; border: 3px solid {{t.hBorder}}">{{sh.sideTitle}}</h2>
+              <div style="font-size: 38px; line-height: 1.35; font-weight: 700">{{sh.sideMain}}</div>
+              <div style="font-size: 28px; color: {{t.muted}}">{{sh.sideSub}}</div>
+              <div style="margin-top: auto; font-size: 28px; padding: 12px; border-radius: 12px; background: {{t.hiBg}}">{{sh.sideNote}}</div>
+            </div>
+          </section>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{s.messages}}" hint-placeholder-val="{{ false }}">
+        <section style="flex: 1; display: flex; padding: {{t.frameW}}; border-radius: {{t.panelR}}; background: {{t.frame}}; box-shadow: {{t.shadow}}">
+          <div style="flex: 1; border-radius: {{t.panelR}}; background: {{t.panel}}; padding: 26px 70px; display: flex; flex-direction: column; gap: 22px">
+            <h2 style="margin: 0 auto 6px auto; font-family: {{t.title}}; font-weight: {{t.tW}}; font-size: 48px; color: {{t.hFg}}; background: {{t.hBg}}; padding: 6px 44px; border-radius: {{t.hR}}; border: 3px solid {{t.hBorder}}">הודעות הקהילה</h2>
+            <sc-for list="{{d.messages}}" as="m" hint-placeholder-count="3">
+              <div style="display: flex; gap: 26px; align-items: center; padding: 18px 26px; border-radius: 16px; background: {{t.hiBg}}">
+                <span style="flex: none; width: 18px; height: 18px; border-radius: 50%; background: {{t.accent}}"></span>
+                <span style="font-size: 44px; line-height: 1.3">{{m.text}}</span>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{s.memorial}}" hint-placeholder-val="{{ false }}">
+        <section style="flex: 1; display: flex; padding: {{t.frameW}}; border-radius: {{t.panelR}}; background: {{t.frame}}; box-shadow: {{t.shadow}}">
+          <div style="flex: 1; border-radius: {{t.panelR}}; background: {{t.panel}}; padding: 22px 60px; display: flex; flex-direction: column; align-items: center; gap: 18px">
+            <div style="display: flex; align-items: center; gap: 26px">
+              <svg width="44" height="80" viewBox="0 0 44 80" aria-hidden="true"><path d="M22 4 C30 16 30 24 22 30 C14 24 14 16 22 4 Z" fill="#E8A33A"></path><rect x="12" y="32" width="20" height="44" rx="3" fill="{{t.accent}}"></rect></svg>
+              <h2 style="margin: 0; font-family: {{t.title}}; font-weight: {{t.tW}}; font-size: 52px; color: {{t.hFg}}; background: {{t.hBg}}; padding: 6px 44px; border-radius: {{t.hR}}; border: 3px solid {{t.hBorder}}">לעילוי נשמת · אזכרות השבוע</h2>
+              <svg width="44" height="80" viewBox="0 0 44 80" aria-hidden="true"><path d="M22 4 C30 16 30 24 22 30 C14 24 14 16 22 4 Z" fill="#E8A33A"></path><rect x="12" y="32" width="20" height="44" rx="3" fill="{{t.accent}}"></rect></svg>
+            </div>
+            <div style="flex: 1; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px">
+              <sc-for list="{{d.memorial}}" as="n" hint-placeholder-count="6">
+                <div style="display: flex; padding: 4px; border-radius: 14px; background: {{t.frame}}">
+                  <div style="flex: 1; border-radius: 10px; background: {{t.hiBg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 14px">
+                    <span style="font-size: 38px; font-weight: 700">{{n.name}}</span>
+                    <span style="font-size: 28px; color: {{t.muted}}">{{n.date}}</span>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="font-size: 30px; color: {{t.muted}}">ת.נ.צ.ב.ה</div>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{s.learning}}" hint-placeholder-val="{{ false }}">
+        <div style="flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 40px">
+          <section style="display: flex; padding: {{t.frameW}}; border-radius: {{t.panelR}}; background: {{t.frame}}; box-shadow: {{t.shadow}}">
+            <div style="flex: 1; border-radius: {{t.panelR}}; background: {{t.panel}}; padding: 26px 40px; display: flex; flex-direction: column; gap: 10px">
+              <h2 style="margin: 0 auto 10px auto; font-family: {{t.title}}; font-weight: {{t.tW}}; font-size: 42px; color: {{t.hFg}}; background: {{t.hBg}}; padding: 6px 40px; border-radius: {{t.hR}}; border: 3px solid {{t.hBorder}}">הלימוד היומי</h2>
+              <sc-for list="{{d.learning}}" as="r" hint-placeholder-count="6">
+                <div style="display: flex; flex-direction: column; padding: 6px 0; border-bottom: 1px solid {{t.rowLine}}"><span style="font-size: 26px; color: {{t.muted}}">{{r.l}}</span><span style="font-size: 36px; font-weight: 700">{{r.v}}</span></div>
+              </sc-for>
+            </div>
+          </section>
+          <section style="display: flex; padding: {{t.frameW}}; border-radius: {{t.archR}}; background: {{t.frame}}; box-shadow: {{t.shadow}}">
+            <div style="flex: 1; border-radius: {{t.archR}}; background: {{t.centerBg}}; color: {{t.centerFg}}; padding: 80px 70px 40px 70px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
+              <div style="font-family: {{t.title}}; font-weight: {{t.tW}}; font-size: 56px">הלכה יומית</div>
+              <div style="width: 50%; height: 4px; background: {{t.sep}}; opacity: 0.8"></div>
+              <div style="font-size: 40px; line-height: 1.55">[טקסט ההלכה היומית יופיע כאן מתוך המאגר שהקהילה בוחרת]</div>
+              <div style="margin-top: auto; font-size: 26px; color: {{t.centerMuted}}">מקור: [שם הספר]</div>
+            </div>
+          </section>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{s.shiurim}}" hint-placeholder-val="{{ false }}">
+        <section style="flex: 1; display: flex; padding: {{t.frameW}}; border-radius: {{t.panelR}}; background: {{t.frame}}; box-shadow: {{t.shadow}}">
+          <div style="flex: 1; border-radius: {{t.panelR}}; background: {{t.panel}}; padding: 26px 70px; display: flex; flex-direction: column; gap: 6px">
+            <h2 style="margin: 0 auto 16px auto; font-family: {{t.title}}; font-weight: {{t.tW}}; font-size: 48px; color: {{t.hFg}}; background: {{t.hBg}}; padding: 6px 44px; border-radius: {{t.hR}}; border: 3px solid {{t.hBorder}}">שיעורי תורה</h2>
+            <sc-for list="{{d.shiurim}}" as="r" hint-placeholder-count="4">
+              <div style="display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: baseline; font-size: 40px; padding: 14px 0; border-bottom: 1px solid {{t.rowLine}}">
+                <span style="font-weight: 700">{{r.topic}}</span><span>{{r.who}}</span><span style="text-align: left; font-family: {{t.num}}; font-weight: 700; color: {{t.accent}}">{{r.when}}</span>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{s.mazaltov}}" hint-placeholder-val="{{ false }}">
+        <section style="flex: 1; display: flex; padding: {{t.frameW}}; border-radius: {{t.archR}}; background: {{t.frame}}; box-shadow: {{t.shadow}}">
+          <div style="flex: 1; border-radius: {{t.archR}}; background: {{t.centerBg}}; color: {{t.centerFg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 70px 80px 40px 80px; text-align: center">
+            <div style="font-family: {{t.title}}; font-weight: {{t.tW}}; font-size: 110px; line-height: 1">מזל טוב</div>
+            <div style="width: 40%; height: 4px; background: {{t.sep}}; opacity: 0.8"></div>
+            <sc-for list="{{d.mazaltov}}" as="m" hint-placeholder-count="3">
+              <div style="font-size: 44px; line-height: 1.35">{{m.text}}</div>
+            </sc-for>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{s.donors}}" hint-placeholder-val="{{ false }}">
+        <div style="flex: 1; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px">
+          <section style="display: flex; padding: {{t.frameW}}; border-radius: {{t.archR}}; background: {{t.frame}}; box-shadow: {{t.shadow}}">
+            <div style="flex: 1; border-radius: {{t.archR}}; background: {{t.centerBg}}; color: {{t.centerFg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 70px 60px 40px 60px; text-align: center">
+              <div style="font-size: 36px; color: {{t.centerMuted}}">פרנס השבוע</div>
+              <div style="font-family: {{t.title}}; font-weight: {{t.tW}}; font-size: 84px; line-height: 1.1">משפחת [שם]</div>
+              <div style="width: 50%; height: 4px; background: {{t.sep}}; opacity: 0.8"></div>
+              <div style="font-size: 40px; line-height: 1.4">לעילוי נשמת [שם] ז״ל</div>
+              <div style="font-size: 40px; line-height: 1.4">ולהצלחת כל בני המשפחה</div>
+            </div>
+          </section>
+          <section style="display: flex; padding: {{t.frameW}}; border-radius: {{t.panelR}}; background: {{t.frame}}; box-shadow: {{t.shadow}}">
+            <div style="flex: 1; border-radius: {{t.panelR}}; background: {{t.panel}}; padding: 26px 40px; display: flex; flex-direction: column; gap: 10px">
+              <h2 style="margin: 0 auto 10px auto; font-family: {{t.title}}; font-weight: {{t.tW}}; font-size: 40px; color: {{t.hFg}}; background: {{t.hBg}}; padding: 6px 36px; border-radius: {{t.hR}}; border: 3px solid {{t.hBorder}}">תודה לתורמים</h2>
+              <sc-for list="{{d.donors}}" as="r" hint-placeholder-count="5">
+                <div style="font-size: 36px; padding: 8px 0; border-bottom: 1px solid {{t.rowLine}}; text-align: center">{{r.text}}</div>
+              </sc-for>
+              <div style="margin-top: auto; text-align: center; font-size: 24px; color: {{t.muted}}">מוסתר אוטומטית בשבת ובחג</div>
+            </div>
+          </section>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{s.omer}}" hint-placeholder-val="{{ false }}">
+        <section style="flex: 1; display: flex; padding: {{t.frameW}}; border-radius: {{t.panelR}}; background: {{t.frame}}; box-shadow: {{t.shadow}}">
+          <sc-if value="{{om.inactive}}" hint-placeholder-val="{{ false }}">
+            <div style="flex: 1; border-radius: {{t.panelR}}; background: {{t.panel}}; display: flex; align-items: center; justify-content: center; font-size: 44px; color: {{t.muted}}; text-align: center; padding: 60px">מסך ספירת העומר מופיע רק בימי הספירה (מליל ט״ז בניסן ועד ערב שבועות)</div>
+          </sc-if>
+          <sc-if value="{{om.active}}" hint-placeholder-val="{{ true }}">
+          <div style="flex: 1; border-radius: {{t.panelR}}; background: {{t.centerBg}}; color: {{t.centerFg}}; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 60px; padding: 40px 70px; align-items: center">
+            <div style="display: flex; flex-direction: column; gap: 20px">
+              <div style="font-size: 32px; color: {{t.centerMuted}}">ספירת העומר · הלילה</div>
+              <div style="display: flex; align-items: baseline; gap: 24px"><span style="font-family: {{t.num}}; font-weight: 800; font-size: 220px; line-height: 0.9">{{om.day}}</span><span style="font-family: {{t.title}}; font-weight: {{t.tW}}; font-size: 64px">לעומר</span></div>
+              <div style="font-size: 50px; line-height: 1.35">{{om.text}}</div>
+              <div style="font-size: 36px; color: {{t.centerMuted}}">{{om.sefira}}</div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px">
+              <sc-for list="{{d.omerCells}}" as="c" hint-placeholder-count="49">
+                <div style="aspect-ratio: 1; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700; background: {{c.bg}}; color: {{c.fg}}">{{c.n}}</div>
+              </sc-for>
+            </div>
+          </div>
+          </sc-if>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{s.chanukah}}" hint-placeholder-val="{{ false }}">
+        <section style="flex: 1; display: flex; padding: {{t.frameW}}; border-radius: {{t.archR}}; background: {{t.frame}}; box-shadow: {{t.shadow}}">
+          <sc-if value="{{ch.inactive}}" hint-placeholder-val="{{ false }}">
+            <div style="flex: 1; border-radius: {{t.archR}}; background: {{t.panel}}; display: flex; align-items: center; justify-content: center; font-size: 44px; color: {{t.muted}}; text-align: center; padding: 60px">מסך חנוכה מופיע רק מערב חנוכה ועד סוף החג</div>
+          </sc-if>
+          <sc-if value="{{ch.active}}" hint-placeholder-val="{{ true }}">
+          <div style="flex: 1; border-radius: {{t.archR}}; background: {{t.centerBg}}; color: {{t.centerFg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 60px 60px 34px 60px; text-align: center">
+            <svg width="720" height="250" viewBox="0 0 720 250" aria-hidden="true">
+              <g fill="{{t.sep}}">
+                <rect x="60" y="120" width="600" height="14" rx="7"></rect><rect x="352" y="134" width="16" height="80" rx="4"></rect><rect x="290" y="214" width="140" height="18" rx="9"></rect>
+                <rect x="70" y="70" width="26" height="50" rx="4"></rect><rect x="140" y="70" width="26" height="50" rx="4"></rect><rect x="210" y="70" width="26" height="50" rx="4"></rect><rect x="280" y="70" width="26" height="50" rx="4"></rect>
+                <rect x="347" y="40" width="26" height="80" rx="4"></rect>
+                <rect x="414" y="70" width="26" height="50" rx="4"></rect><rect x="484" y="70" width="26" height="50" rx="4"></rect><rect x="554" y="70" width="26" height="50" rx="4"></rect><rect x="624" y="70" width="26" height="50" rx="4"></rect>
+              </g>
+              <path d="M360 6 C370 20 370 30 360 36 C350 30 350 20 360 6 Z" fill="#F2A93B"></path>
+              <path d="M637 36 C647 50 647 60 637 66 C627 60 627 50 637 36 Z" fill="#F2A93B"></path>
+            </svg>
+            <div style="font-family: {{t.title}}; font-weight: {{t.tW}}; font-size: 76px; line-height: 1.1">הערב: נר ראשון של חנוכה</div>
+            <div style="font-size: 40px; line-height: 1.4">ערב שבת: מדליקים נרות חנוכה <b>לפני</b> הדלקת נרות שבת (16:18)</div>
+            <div style="font-size: 32px; color: {{t.centerMuted}}">מחר בשבת: על הניסים · הלל שלם · מפטיר חנוכה</div>
+          </div>
+          </sc-if>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{s.today}}" hint-placeholder-val="{{ false }}">
+        <section style="flex: 1; display: flex; padding: {{t.frameW}}; border-radius: {{t.panelR}}; background: {{t.frame}}; box-shadow: {{t.shadow}}">
+          <div style="flex: 1; border-radius: {{t.panelR}}; background: {{t.panel}}; padding: 26px 70px; display: flex; flex-direction: column; gap: 16px">
+            <h2 style="margin: 0 auto 10px auto; font-family: {{t.title}}; font-weight: {{t.tW}}; font-size: 48px; color: {{t.hFg}}; background: {{t.hBg}}; padding: 6px 44px; border-radius: {{t.hR}}; border: 3px solid {{t.hBorder}}">בתפילה היום</h2>
+            <sc-for list="{{d.today}}" as="r" hint-placeholder-count="4">
+              <div style="display: flex; flex-direction: column; gap: 4px; padding: 16px 26px; border-radius: 16px; background: {{t.hiBg}}">
+                <span style="font-size: 46px; font-weight: 700">{{r.l}}</span>
+                <span style="font-size: 30px; color: {{t.muted}}">{{r.v}}</span>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </sc-if>
+    </div>
+
+    <div style="padding: {{t.frameW}}; border-radius: 999px; background: {{t.frame}}">
+      <div style="background: {{t.ribbonBg}}; color: {{t.ribbonFg}}; border-radius: 999px; padding: 10px 40px; display: flex; justify-content: center; gap: 24px; font-size: 32px; white-space: nowrap">
+        <sc-for list="{{h.ribbon}}" as="item" hint-placeholder-count="4">
+          <span>{{item.text}}</span><sc-if value="{{item.sep}}" hint-placeholder-val="{{ true }}"><span style="color: {{t.sep}}">•</span></sc-if>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"heichal","options":["heichal","yerushalayim","etz","shayish","malchut","techelet","kesef","zahav","zayit","moderni"]},"scenario":{"editor":"enum","default":"winter","options":["winter","chanukah","omer"]},"screen":{"editor":"enum","default":"main","options":["main","zmanim","prayers","shabbat","today","messages","memorial","learning","shiurim","mazaltov","donors","omer","chanukah"]},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const GOLD = 'linear-gradient(135deg, #8E6520, #F8E7A6 30%, #C99A3E 55%, #F8E7A6 80%, #8E6520)';
+    const SILVER = 'linear-gradient(135deg, #6E7682, #F4F6F8 30%, #AEB6C0 55%, #F4F6F8 80%, #6E7682)';
+    const BRONZE = 'linear-gradient(135deg, #7A5A2A, #E9CF95 35%, #A9813F 60%, #E9CF95 85%, #7A5A2A)';
+    const OLIVEG = 'linear-gradient(135deg, #5E6B32, #D9D29A 35%, #8C8A4A 60%, #D9D29A 85%, #5E6B32)';
+    const base = {
+      frame: GOLD, frameW: '5px', panel: '#FFFBF1', panelR: '22px', shadow: 'none', sideTop: '22px',
+      title: "'Suez One', serif", tW: '400', body: "'Frank Ruhl Libre', serif", num: "'Heebo', sans-serif",
+      text: '#1B2A4A', muted: '#5B6A86', bgMuted: '#5B6A86', nameColor: '#13295E', accent: '#13295E',
+      hBg: '#13295E', hFg: '#F8E7A6', hBorder: '#D2A548', hR: '999px', rowLine: '#E3CF9F', hiBg: '#F6E3A9',
+      centerBg: 'radial-gradient(ellipse at 50% 0%, #FFFFFF 0%, #FFF7E4 55%, #F6E9C8 100%)', centerFg: '#1B2A4A', centerMuted: '#5B6A86',
+      msgBg: '#13295E', msgFg: '#FFF7E4', msgTitle: '#F8E7A6', ribbonBg: '#13295E', ribbonFg: '#FFF7E4', sep: '#D2A548',
+      ornament: 'none', c1: '#12285E', c2: '#2B4FA3', trim: '#D2A548', pad: '36px 70px 24px 70px',
+    };
+    const THEMES = {
+      heichal: { label: 'היכל', ornament: 'curtains', pad: '150px 250px 24px 250px',
+        bg: 'radial-gradient(ellipse 900px 520px at 50% 38%, #FFFFFF 0%, rgba(255,255,255,0) 70%), linear-gradient(180deg, #BFD8EF 0%, #DCEBF7 38%, #F4F1E6 78%, #EADFC4 100%)' },
+      yerushalayim: { label: 'ירושלים', ornament: 'skyline', frame: BRONZE, panel: 'rgba(255,251,240,0.94)', sideR: '260px 260px 18px 18px', sideTop: '64px', archR: '300px 300px 18px 18px', panelR: '18px',
+        text: '#2E2416', muted: '#6F5B3E', bgMuted: '#6F5B3E', nameColor: '#1F2E55', accent: '#1F2E55', hBg: 'transparent', hFg: '#1F2E55', hBorder: 'transparent', hR: '0', rowLine: '#E2D2AE', hiBg: '#F2DFAE',
+        centerBg: 'radial-gradient(ellipse at 50% 10%, #FFFFFF 0%, rgba(255,251,240,0.96) 60%)', centerFg: '#2E2416', centerMuted: '#6F5B3E', msgBg: '#1F2E55', msgFg: '#FFF4DC', msgTitle: '#E6C98A', ribbonBg: '#1F2E55', ribbonFg: '#FFF4DC', sep: '#C9A35A', pad: '30px 70px 24px 70px',
+        bg: 'radial-gradient(ellipse 1100px 600px at 50% 30%, rgba(255,252,243,0.95) 0%, rgba(255,252,243,0) 75%), repeating-linear-gradient(0deg, rgba(160,130,80,0.10) 0px, rgba(160,130,80,0.10) 2px, transparent 2px, transparent 90px), repeating-linear-gradient(90deg, rgba(160,130,80,0.07) 0px, rgba(160,130,80,0.07) 2px, transparent 2px, transparent 180px), #EFE3C8' },
+      etz: { label: 'עץ וקלף', ornament: 'woodframe', panel: '#FFFCF4', panelR: '12px', archR: '170px 170px 12px 12px', text: '#3A2414', muted: '#7A5A3C', bgMuted: '#7A5A3C', nameColor: '#6E1F2A', accent: '#6E1F2A',
+        hBg: '#6E1F2A', hFg: '#FFF4DC', hBorder: '#C99A3E', hR: '10px', rowLine: '#EADBB8', hiBg: '#F6E3B0', centerBg: 'radial-gradient(ellipse at 50% 0%, #FFFFFF, #FFF7E2)', centerFg: '#3A2414', centerMuted: '#7A5A3C',
+        msgBg: '#6E1F2A', msgFg: '#FFF4DC', msgTitle: '#F3D48C', ribbonBg: '#FBF1DA', ribbonFg: '#6E1F2A', sep: '#B8892E', pad: '56px 70px 52px 70px',
+        bg: 'repeating-linear-gradient(92deg, rgba(0,0,0,0.10) 0px, rgba(0,0,0,0.10) 3px, transparent 3px, transparent 17px), repeating-linear-gradient(88deg, rgba(255,220,170,0.08) 0px, rgba(255,220,170,0.08) 2px, transparent 2px, transparent 29px), linear-gradient(180deg, #7A4826, #5A331B)' },
+      shayish: { label: 'שיש ועמודים', ornament: 'columns', panel: '#FFFDF8', text: '#3B1F1F', muted: '#7A6464', bgMuted: '#7A6464', nameColor: '#6B1E2A', accent: '#6B1E2A',
+        hBg: '#F7EBD2', hFg: '#6B1E2A', hBorder: '#C99A3E', hR: '8px', rowLine: '#EBDDC4', hiBg: '#F3E1B6', centerBg: 'linear-gradient(180deg, #7A2331, #5E1824)', centerFg: '#FFF4E0', centerMuted: '#E9C98C',
+        msgBg: '#FFF4E0', msgFg: '#3B1F1F', msgTitle: '#6B1E2A', ribbonBg: '#6B1E2A', ribbonFg: '#FFF4E0', pad: '36px 210px 24px 210px', archR: '260px 260px 22px 22px',
+        bg: 'repeating-linear-gradient(115deg, rgba(150,150,160,0.08) 0px, rgba(150,150,160,0.08) 2px, transparent 2px, transparent 160px), repeating-linear-gradient(35deg, rgba(150,150,160,0.06) 0px, rgba(150,150,160,0.06) 1px, transparent 1px, transparent 230px), radial-gradient(ellipse at 50% 30%, #FFFFFF, #EAE6DD 75%)' },
+      malchut: { label: 'מלכותי בורדו', panel: '#FFF8EA', text: '#3A1218', muted: '#7A4D52', bgMuted: '#E2C48A', nameColor: '#F8E7C0', accent: '#7A1C2B', title: "'David Libre', serif", tW: '700',
+        hBg: '#7A1C2B', hFg: '#F8E7A6', hBorder: '#D2A548', rowLine: '#EBD7B3', hiBg: '#F6E3A9', centerBg: 'radial-gradient(ellipse at 50% 0%, #FFFFFF, #FFF3DA)', centerFg: '#3A1218', centerMuted: '#7A4D52',
+        msgBg: '#7A1C2B', msgFg: '#FFF4DC', msgTitle: '#F8E7A6', ribbonBg: '#2A060C', ribbonFg: '#F8E7C0', archR: '300px 300px 22px 22px', pad: '36px 60px 24px 60px',
+        bg: 'radial-gradient(ellipse at 50% 35%, #7A1C2B, #4A0E18 70%, #34080F)' },
+      techelet: { label: 'תכלת ולבן', ornament: 'tallit', frame: '#2C6CB0', frameW: '3px', panel: '#FFFFFF', panelR: '18px', title: "'Frank Ruhl Libre', serif", tW: '900', body: "'Assistant', sans-serif", num: "'Assistant', sans-serif",
+        text: '#0E2A47', muted: '#4E6680', bgMuted: '#4E6680', nameColor: '#1D5FA8', accent: '#1D5FA8', hBg: '#1D5FA8', hFg: '#FFFFFF', hBorder: '#1D5FA8', hR: '12px', rowLine: '#DCE7F3', hiBg: '#E3EEF9',
+        centerBg: 'linear-gradient(180deg, #EAF2FB, #FFFFFF)', centerFg: '#0E2A47', centerMuted: '#4E6680', msgBg: '#1D5FA8', msgFg: '#FFFFFF', msgTitle: '#FFFFFF', ribbonBg: '#1D5FA8', ribbonFg: '#FFFFFF', sep: '#5B97D6', archR: '18px', pad: '66px 70px 64px 70px',
+        bg: 'radial-gradient(ellipse at 50% 30%, #FFFFFF, #F2F6FB 80%)' },
+      kesef: { label: 'כסף ומלכות', ornament: 'valance', frame: SILVER, panel: '#F8F9FB', text: '#13244A', muted: '#56627A', bgMuted: '#C9D6F0', nameColor: '#FFFFFF', accent: '#1C3672',
+        hBg: '#DDE2EA', hFg: '#13244A', hBorder: '#AEB6C0', rowLine: '#DFE3EA', hiBg: '#E3E8F1', centerBg: 'linear-gradient(180deg, #FFFFFF, #EEF1F6)', centerFg: '#13244A', centerMuted: '#56627A',
+        msgBg: '#1C3672', msgFg: '#FFFFFF', msgTitle: '#DDE2EA', ribbonBg: '#0F2250', ribbonFg: '#FFFFFF', sep: '#AEB6C0', archR: '300px 300px 22px 22px', pad: '130px 70px 24px 70px',
+        bg: 'radial-gradient(circle at 30px 30px, rgba(255,255,255,0.08) 0 14px, transparent 15px) 0 0/90px 90px, radial-gradient(circle at 75px 75px, rgba(255,255,255,0.05) 0 8px, transparent 9px) 0 0/90px 90px, linear-gradient(180deg, #2A4F9A, #1C3672)' },
+      zahav: { label: 'זהב ושמנת', ornament: 'bigarch', panel: '#FFFBF0', text: '#1E2747', muted: '#5C6582', bgMuted: '#5C6582', nameColor: '#1E2747', accent: '#1E2747',
+        hBg: '#1E2747', hFg: '#F3D48C', hBorder: '#C99A3E', hR: '120px 120px 10px 10px', rowLine: '#EADCB8', hiBg: '#F3E1B6', centerBg: 'linear-gradient(180deg, #1E2747, #2E3A66)', centerFg: '#FFF6E0', centerMuted: '#E8C77E',
+        msgBg: '#FFF6E0', msgFg: '#1E2747', msgTitle: '#8E6520', ribbonBg: '#1E2747', ribbonFg: '#FFF6E0', sep: '#C99A3E', archR: '360px 360px 22px 22px', pad: '40px 70px 24px 70px',
+        bg: 'radial-gradient(ellipse at 50% 30%, #FFFDF6, #F1E6CC 80%)' },
+      zayit: { label: 'זית וארץ ישראל', ornament: 'olive', frame: OLIVEG, panel: '#FFFEF8', title: "'Frank Ruhl Libre', serif", tW: '900', text: '#2F3320', muted: '#6B6F52', bgMuted: '#6B6F52', nameColor: '#4F5D2F', accent: '#4F5D2F',
+        hBg: '#4F5D2F', hFg: '#F4EFD8', hBorder: '#B9B26A', rowLine: '#E6E1C6', hiBg: '#ECE8CB', centerBg: 'radial-gradient(ellipse at 50% 0%, #FFFFFF, #F6F1DE)', centerFg: '#2F3320', centerMuted: '#6B6F52',
+        msgBg: '#4F5D2F', msgFg: '#F4EFD8', msgTitle: '#F4EFD8', ribbonBg: '#4F5D2F', ribbonFg: '#F4EFD8', sep: '#A9A25A', archR: '300px 300px 22px 22px', pad: '40px 110px 24px 110px',
+        bg: 'radial-gradient(ellipse at 50% 35%, #FFFDF5, #EFE8D2 80%)' },
+      moderni: { label: 'מודרני נקי', frame: 'transparent', frameW: '0px', panel: '#FFFFFF', panelR: '26px', shadow: '0 10px 30px rgba(30,40,60,0.10)', title: "'Rubik', sans-serif", tW: '700', body: "'Rubik', sans-serif", num: "'Rubik', sans-serif",
+        text: '#1E2633', muted: '#5D6675', bgMuted: '#5D6675', nameColor: '#1F3A5F', accent: '#1F3A5F', hBg: 'transparent', hFg: '#1F3A5F', hBorder: 'transparent', hR: '0', rowLine: '#ECEEF2', hiBg: '#FCEFD6',
+        centerBg: '#1F3A5F', centerFg: '#FFFFFF', centerMuted: '#BFD0E6', msgBg: '#FFFFFF', msgFg: '#1E2633', msgTitle: '#1F3A5F', ribbonBg: '#1F3A5F', ribbonFg: '#FFFFFF', sep: '#E0B354', archR: '26px', pad: '40px 64px 28px 64px',
+        bg: '#F7F5F0' },
+    };
+    const id = this.props.theme ?? 'heichal';
+    const t = Object.assign({}, base, THEMES[id] || THEMES.heichal);
+    if (!t.sideR) t.sideR = t.panelR;
+    if (!t.archR) t.archR = t.panelR;
+    const o = { curtains: t.ornament === 'curtains', valance: t.ornament === 'valance', skyline: t.ornament === 'skyline', woodframe: t.ornament === 'woodframe',
+      columns: t.ornament === 'columns', tallit: t.ornament === 'tallit', olive: t.ornament === 'olive', bigarch: t.ornament === 'bigarch' };
+
+    const screen = this.props.screen ?? 'main';
+    const s = {}; ['main','zmanim','prayers','shabbat','today','messages','memorial','learning','shiurim','mazaltov','donors','omer','chanukah'].forEach(k => { s[k] = k === screen; });
+
+    // ONE coherent, true scenario per render (knowledge/18-display-rules.md). All calendar values
+    // below were generated by the real engine (lab/gen-scenarios.ts -> docs/design/reference/scenarios.json):
+    // Kfar Saba, nusach Ashkenaz, Israel, candles 18 min. Prayer times / names are the gabbai's sample data.
+    const SC = {
+      winter: { label: 'יום שני כ׳ כסלו 09:10', day: 'יום שני', date: 'כ׳ כסלו תשפ״ז', time: '09:10', next: 'מנחה 16:15', nextKey: 'tfilaGRA',
+        zm: {alot:'05:05',misheyakir:'05:28',sunrise:'06:21',shmaMGA:'08:19',shmaGRA:'08:54',tfilaMGA:'09:22',tfilaGRA:'09:46',chatzot:'11:28',minchaGedola:'11:54',minchaKetana:'14:28',plag:'15:32',sunset:'16:36',tzeit:'17:14',tzeitRT:'17:48'},
+        tefillah: [{text:'משיב הרוח ומוריד הגשם'},{text:'ותן טל ומטר לברכה'}], extraToday: [], daf: 'ערכין י״ג',
+        week: [['שחרית','06:30'],['מנחה','16:15'],['ערבית','17:15'],['ערבית ב׳','20:00']],
+        sh: { name: 'פרשת וישב', titles: 'שבת חנוכה · שבת מברכים', candles: '16:18', havdalah: '17:15', rt: '17:48', kabbalat: '16:25', mincha: '16:00',
+          torah: 'תורה: בראשית ל״ז–מ׳', maftir: 'מפטיר: במדבר ז׳ (חנוכה)', haftara: 'הפטרה: ״רני ושמחי״ (זכריה ב׳–ד׳)',
+          sideTitle: 'ברכת החודש', sideMain: 'ראש חודש טבת יהיה ביום חמישי וביום שישי', sideSub: 'המולד: יום רביעי 11:11 בבוקר ו-4 חלקים', sideNote: 'בשבת: על הניסים · הלל שלם' },
+        learning: [['דף יומי','ערכין י״ג'],['משנה יומית','נגעים ד׳ ז–ח'],['רמב״ם','הלכות שחיטה פרק ג׳'],['נ״ך יומי','יחזקאל כ״ז'],['תהילים','צ״ז–ק״ג'],['חפץ חיים','לשון הרע י׳ ד׳']],
+        omer: null, chanukah: null },
+      chanukah: { label: 'ערב חנוכה, שישי כ״ד כסלו 13:05', day: 'יום שישי', date: 'כ״ד כסלו תשפ״ז', time: '13:05', next: 'מנחה וקבלת שבת 16:25', nextKey: 'plag',
+        zm: {alot:'05:08',misheyakir:'05:31',sunrise:'06:24',shmaMGA:'08:22',shmaGRA:'08:57',tfilaMGA:'09:24',tfilaGRA:'09:48',chatzot:'11:30',minchaGedola:'11:55',minchaKetana:'14:28',plag:'15:32',sunset:'16:36',tzeit:'17:14',tzeitRT:'17:48'},
+        tefillah: [{text:'משיב הרוח ומוריד הגשם'},{text:'ותן טל ומטר לברכה'}], extraToday: [{text:'הערב: נר ראשון של חנוכה', note:'בערב שבת מדליקים לפני הדלקת נרות שבת (16:18)'}], daf: 'ערכין י״ז',
+        week: [['שחרית','06:30'],['מנחה וקבלת שבת','16:25']],
+        sh: { name: 'פרשת וישב', titles: 'שבת חנוכה · שבת מברכים', candles: '16:18', havdalah: '17:15', rt: '17:48', kabbalat: '16:25', mincha: '16:00',
+          torah: 'תורה: בראשית ל״ז–מ׳', maftir: 'מפטיר: במדבר ז׳ (חנוכה)', haftara: 'הפטרה: ״רני ושמחי״ (זכריה ב׳–ד׳)',
+          sideTitle: 'ברכת החודש', sideMain: 'ראש חודש טבת יהיה ביום חמישי וביום שישי', sideSub: 'המולד: יום רביעי 11:11 בבוקר ו-4 חלקים', sideNote: 'בשבת: על הניסים · הלל שלם' },
+        learning: [['דף יומי','ערכין י״ז'],['משנה יומית','נגעים ה׳ ד–ה'],['רמב״ם','הלכות שחיטה פרק ז׳'],['נ״ך יומי','יחזקאל ל״א'],['תהילים','קי״ג–קי״ח'],['חפץ חיים','לשון הרע י׳ יא–יב']],
+        omer: null, chanukah: { tonight: 1 } },
+      omer: { label: 'ליל כ״ז ניסן 20:30 (ספירת העומר)', day: 'ליל שלישי', date: 'כ״ז ניסן תשפ״ז', time: '20:30', next: 'ערבית ב׳ 21:00', nextKey: null,
+        zm: {alot:'04:33',misheyakir:'04:58',sunrise:'05:51',shmaMGA:'08:39',shmaGRA:'09:14',tfilaMGA:'09:58',tfilaGRA:'10:22',chatzot:'12:37',minchaGedola:'13:11',minchaKetana:'16:34',plag:'17:58',sunset:'19:23',tzeit:'20:01',tzeitRT:'20:35'},
+        tefillah: [{text:'מוריד הטל', note:'שימו לב: 30 הימים הראשונים'},{text:'ותן ברכה', note:'שימו לב: 30 הימים הראשונים'},{text:'אין אומרים תחנון', note:'חודש ניסן'}],
+        extraToday: [{text:'ספירת העומר: הלילה יום 12', note:'היום שנים עשר יום, שהם שבוע אחד וחמשה ימים לעומר'}], daf: 'נדה ל״ח',
+        week: [['שחרית','06:00'],['מנחה','19:10'],['ערבית','19:55'],['ערבית ב׳','21:00']],
+        sh: { name: 'פרשת קדושים', titles: 'שבת ראש חודש אייר', candles: '19:08', havdalah: '20:05', rt: '20:39', kabbalat: '19:15', mincha: '19:00',
+          torah: 'תורה: ויקרא י״ט–כ׳', maftir: 'מפטיר: במדבר כ״ח (ראש חודש)', haftara: 'הפטרה: ״השמים כסאי״ (ישעיהו ס״ו)',
+          sideTitle: 'שבת ראש חודש', sideMain: 'ראש חודש אייר: שישי ושבת', sideSub: 'מוסף של ראש חודש', sideNote: 'בשבת: יעלה ויבוא · חצי הלל' },
+        learning: [['דף יומי','נדה ל״ח'],['משנה יומית','מקוואות ה׳ ד–ה'],['רמב״ם','הלכות כלי המקדש פרק ז׳'],['נ״ך יומי','תהילים ס״ו'],['תהילים','קי״ט צז–קעו'],['חפץ חיים','רכילות ו׳ ה–ו']],
+        omer: { day: 12, text: 'היום שנים עשר יום, שהם שבוע אחד וחמשה ימים לעומר', sefira: 'הוד שבגבורה' }, chanukah: null },
+    };
+    const scId = this.props.scenario ?? 'winter';
+    const sc = SC[scId] || SC.winter;
+    const ribbonItems = sc.tefillah.map(x => x.text).concat(['דף יומי: ' + sc.daf]);
+    const h = { day: sc.day, date: sc.date, time: sc.time, next: sc.next, scenarioLabel: sc.label,
+      shabbatName: sc.sh.name, shabbatTitle: sc.sh.titles, ribbon: ribbonItems.map((text, i) => ({ text, sep: i < ribbonItems.length - 1 })) };
+    const sh = sc.sh;
+
+    const row = (l, v, hi) => ({ l, v, bg: hi ? t.hiBg : 'transparent', w: hi ? '700' : '400' });
+    const z = sc.zm;
+    const zr = (k, l) => row(l, z[k], sc.nextKey === k);
+    const d = {
+      week: sc.week.map(([l, v]) => row(l, v)),
+      shabbatShort: [row('הדלקת נרות', sh.candles), row('קבלת שבת', sh.kabbalat), row('שחרית', '08:00'), row('צאת השבת', sh.havdalah)],
+      zmanimShort: [zr('alot','עלות השחר'), zr('misheyakir','טלית ותפילין'), zr('sunrise','הנץ החמה'), zr('shmaMGA','סוף ק״ש מג״א'), zr('shmaGRA','סוף ק״ש גר״א'),
+        zr('tfilaGRA','סוף זמן תפילה'), zr('chatzot','חצות היום'), zr('minchaGedola','מנחה גדולה'), zr('plag','פלג המנחה'), zr('sunset','שקיעה'), zr('tzeit','צאת הכוכבים')],
+      zmanimAll: [zr('alot','עלות השחר'), zr('misheyakir','זמן טלית ותפילין'), zr('sunrise','הנץ החמה'), zr('shmaMGA','סוף זמן ק״ש מג״א'), zr('shmaGRA','סוף זמן ק״ש גר״א'),
+        zr('tfilaMGA','סוף זמן תפילה מג״א'), zr('tfilaGRA','סוף זמן תפילה גר״א'), zr('chatzot','חצות היום'), zr('minchaGedola','מנחה גדולה'), zr('minchaKetana','מנחה קטנה'),
+        zr('plag','פלג המנחה'), zr('sunset','שקיעה'), zr('tzeit','צאת הכוכבים'), zr('tzeitRT','צאת הכוכבים ר״ת')],
+      weekFull: sc.week.map(([l, v]) => row(l, v)),
+      shabbatFull: [row('הדלקת נרות', sh.candles), row('קבלת שבת', sh.kabbalat), row('שחרית', '08:00'), row('מנחה', sh.mincha), row('צאת השבת', sh.havdalah)],
+      shabbatTimes: [row('הדלקת נרות', sh.candles, true), row('צאת השבת', sh.havdalah, true), row('רבנו תם', sh.rt)],
+      today: sc.tefillah.concat(sc.extraToday).map(x => ({ l: x.text, v: x.note || '' })),
+      messages: [ { text: 'נא לכבות טלפונים ניידים בכניסה לבית הכנסת' }, { text: 'שיעור בגמרא אחרי ערבית ב׳ עם הרב [שם]' }, { text: 'סעודה שלישית בשבת בבית הכנסת, כולם מוזמנים' } ],
+      memorial: [ { name: '[שם] בן [שם] ז״ל', date: 'כ״א בכסלו' }, { name: '[שם] בת [שם] ע״ה', date: 'כ״ב בכסלו' }, { name: '[שם] בן [שם] ז״ל', date: 'כ״ג בכסלו' },
+        { name: '[שם] בן [שם] ז״ל', date: 'כ״ד בכסלו' }, { name: '[שם] בת [שם] ע״ה', date: 'כ״ה בכסלו' }, { name: '[שם] בן [שם] ז״ל', date: 'כ״ו בכסלו' } ],
+      learning: sc.learning.map(([l, v]) => row(l, v)),
+      shiurim: [ { topic: 'דף יומי', who: 'הרב [שם]', when: 'כל יום 20:00' }, { topic: 'הלכה', who: 'הרב [שם]', when: 'אחרי שחרית' }, { topic: 'פרשת השבוע', who: 'הרב [שם]', when: 'שבת 15:00' }, { topic: 'שיעור לנשים', who: 'הרבנית [שם]', when: 'רביעי 19:30' } ],
+      mazaltov: [ { text: 'למשפחת [שם] להולדת הבת' }, { text: 'ל[שם] לרגל הגיעו למצוות' }, { text: 'לזוג [שם] לרגל נישואיהם' } ],
+      donors: [ { text: 'משפחת [שם]' }, { text: 'משפחת [שם]' }, { text: 'משפחת [שם]' }, { text: 'משפחת [שם]' } ],
+      omerCells: Array.from({ length: 49 }, (_, i) => ({ n: i + 1, bg: sc.omer && i < sc.omer.day ? t.sep : 'rgba(127,127,127,0.12)', fg: sc.omer && i < sc.omer.day ? '#FFFFFF' : t.centerMuted })),
+    };
+    const om = sc.omer ? { active: true, inactive: false, day: sc.omer.day, text: sc.omer.text, sefira: sc.omer.sefira } : { active: false, inactive: true, day: '', text: '', sefira: '' };
+    const ch = sc.chanukah ? { active: true, inactive: false } : { active: false, inactive: true };
+    return { t, o, s, d, h, sh, om, ch, isMain: screen === 'main', notMain: screen !== 'main' };
+  }
+}
+</script>
+</body>
+</html>

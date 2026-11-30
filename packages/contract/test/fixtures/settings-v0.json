@@ -1,0 +1,17 @@
+{
+  "rev": 7,
+  "schemaVersion": 0,
+  "data": {
+    "latitude": 32.175,
+    "longitude": 34.90694,
+    "elevation": 57,
+    "useElevation": true,
+    "tzid": "Asia/Jerusalem",
+    "il": true,
+    "cityName": "Kfar Saba",
+    "shulName": "אהל משה",
+    "nusach": "sefard",
+    "candleLightingMins": 18,
+    "havdalahMins": 42
+  }
+}

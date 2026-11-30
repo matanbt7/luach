@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>מסכים מתחלפים</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Suez+One&amp;family=David+Libre:wght@500;700&amp;family=Heebo:wght@500;700;800&amp;family=Rubik:wght@400;500;700;800&amp;family=Assistant:wght@400;600;800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div dir="rtl" style="width: 2050px; height: 2400px; box-sizing: border-box; padding: 60px; background: #F3EFE6; font-family: 'Heebo', sans-serif; color: #2A2A2A; display: flex; flex-direction: column; gap: 30px">
+  <div style="display: flex; flex-direction: column; gap: 6px; height: 100px">
+    <h1 style="margin: 0; font-family: 'Frank Ruhl Libre', serif; font-weight: 900; font-size: 52px">13 מסכים מתחלפים · ערכת {{label}}</h1>
+    <p style="margin: 0; font-size: 24px; color: #5A5A5A">כל מסך מופיע רק כשהוא רלוונטי (עומר בימי הספירה, חנוכה בחנוכה, נר נשמה כשיש אזכרה). הגבאי קובע סדר ומשך לכל סוג יום. בשבת: רק מסכים שמסומנים כמתאימים לשבת.</p>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px">
+    <sc-for list="{{screens}}" as="sc" hint-placeholder-count="13">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px; height: 40px">
+          <span style="font-family: 'Frank Ruhl Libre', serif; font-weight: 900; font-size: 28px">{{sc.n}}. {{sc.label}}</span>
+          <span style="font-size: 18px; color: #5A5A5A">{{sc.when}} · דוגמה: {{sc.scLabel}}</span>
+        </div>
+        <div style="position: relative; width: 614px; height: 346px; overflow: hidden; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.16)">
+          <div style="position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; transform: scale(0.32); transform-origin: 0 0">
+            <dc-import name="Board" theme="{{theme}}" screen="{{sc.id}}" scenario="{{sc.scenario}}" hint-size="1920px,1080px"></dc-import>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"heichal","options":["heichal","yerushalayim","etz","shayish","malchut","techelet","kesef","zahav","zayit","moderni"]},"$preview":{"width":2050,"height":2400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme ?? 'heichal';
+    const labels = { heichal: 'היכל', yerushalayim: 'ירושלים', etz: 'עץ וקלף', shayish: 'שיש ועמודים', malchut: 'מלכותי בורדו', techelet: 'תכלת ולבן', kesef: 'כסף ומלכות', zahav: 'זהב ושמנת', zayit: 'זית', moderni: 'מודרני נקי' };
+    const list = [
+      ['main', 'מסך ראשי', 'תמיד'],
+      ['zmanim', 'זמני היום', 'תמיד'],
+      ['prayers', 'זמני תפילות', 'תמיד · מתאים לשבת'],
+      ['shabbat', 'שבת: פרשה, הפטרה וזמנים', 'מחמישי עד מוצ״ש'],
+      ['today', 'בתפילה היום', 'תמיד'],
+      ['messages', 'הודעות הקהילה', 'כשיש הודעות'],
+      ['memorial', 'נר נשמה ואזכרות', 'כשיש אזכרה השבוע'],
+      ['learning', 'לימוד יומי והלכה', 'תמיד'],
+      ['shiurim', 'שיעורי תורה', 'כשיש שיעורים'],
+      ['mazaltov', 'מזל טוב', 'כשיש שמחות'],
+      ['donors', 'פרנס השבוע ותורמים', 'בחול בלבד'],
+      ['omer', 'ספירת העומר', 'בימי הספירה, בלילה'],
+      ['chanukah', 'חנוכה', 'בימי חנוכה'],
+    ];
+    // each card is one coherent, true scenario (Omer card = an Omer night, Chanukah card = Erev Chanukah)
+    const scenarioOf = id => (id === 'omer' ? 'omer' : id === 'chanukah' ? 'chanukah' : 'winter');
+    const scLabels = { winter: 'שני כ׳ כסלו', chanukah: 'שישי כ״ד כסלו', omer: 'ליל כ״ז ניסן' };
+    return { theme, label: labels[theme] || theme, screens: list.map(([id, label, when], i) => ({ id, label, when, n: i + 1, scenario: scenarioOf(id), scLabel: scLabels[scenarioOf(id)] })) };
+  }
+}
+</script>
+</body>
+</html>

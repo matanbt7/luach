@@ -1,0 +1,201 @@
+{
+ "winter": {
+  "day": "יום שני",
+  "date": "כ׳ כסלו תשפ״ז",
+  "time": "09:10",
+  "zm": {
+   "alot": "05:05",
+   "misheyakir": "05:28",
+   "sunrise": "06:21",
+   "shmaMGA": "08:19",
+   "shmaGRA": "08:54",
+   "tfilaMGA": "09:22",
+   "tfilaGRA": "09:46",
+   "chatzot": "11:28",
+   "minchaGedola": "11:54",
+   "minchaKetana": "14:28",
+   "plag": "15:32",
+   "sunset": "16:36",
+   "tzeit": "17:14",
+   "tzeitRT": "17:48",
+   "chatzotNight": "23:29"
+  },
+  "shabbat": {
+   "date": "כ״ה כסלו",
+   "name": "פרשת וישב",
+   "titles": [
+    "שבת חנוכה"
+   ],
+   "candles": "16:18",
+   "havdalah": "17:15",
+   "rt": "17:48",
+   "torah": "בראשית לז:א-מ:כג; במדבר ז:א-יז",
+   "haftara": "זכריה ב:יד-ד:ז",
+   "mevarchim": {
+    "announcement": "ראש חודש טבת יהיה ביום חמישי וביום שישי",
+    "molad": "המולד יהיה ביום רביעי, בשעה 11 ו-11 דקות בבוקר ו-4 חלקים"
+   }
+  },
+  "tefillah": [
+   {
+    "id": "geshem",
+    "text": "משיב הרוח ומוריד הגשם",
+    "emphasis": "normal"
+   },
+   {
+    "id": "talUmatar",
+    "text": "ותן טל ומטר לברכה",
+    "emphasis": "normal"
+   }
+  ],
+  "omer": null,
+  "chanukahTonight": null,
+  "holidaysToday": [],
+  "learning": {
+   "dafYomi": "דף יומי: ערכין דף י״ג",
+   "mishnaYomi": "נגעים 4:7-8",
+   "rambam": "הלכות שחיטה פרק ג",
+   "nachYomi": "יחזקאל כ״ז",
+   "yerushalmi": "ירושלמי סנהדרין דף מב",
+   "tehillim": "תהלים צ״ז-ק״ג",
+   "chofetzChaim": "הלכות לשון הרע 10.4"
+  }
+ },
+ "chanukah": {
+  "day": "יום שישי",
+  "date": "כ״ד כסלו תשפ״ז",
+  "time": "13:05",
+  "zm": {
+   "alot": "05:08",
+   "misheyakir": "05:31",
+   "sunrise": "06:24",
+   "shmaMGA": "08:22",
+   "shmaGRA": "08:57",
+   "tfilaMGA": "09:24",
+   "tfilaGRA": "09:48",
+   "chatzot": "11:30",
+   "minchaGedola": "11:55",
+   "minchaKetana": "14:28",
+   "plag": "15:32",
+   "sunset": "16:36",
+   "tzeit": "17:14",
+   "tzeitRT": "17:48",
+   "chatzotNight": "23:30"
+  },
+  "shabbat": {
+   "date": "כ״ה כסלו",
+   "name": "פרשת וישב",
+   "titles": [
+    "שבת חנוכה"
+   ],
+   "candles": "16:18",
+   "havdalah": "17:15",
+   "rt": "17:48",
+   "torah": "בראשית לז:א-מ:כג; במדבר ז:א-יז",
+   "haftara": "זכריה ב:יד-ד:ז",
+   "mevarchim": {
+    "announcement": "ראש חודש טבת יהיה ביום חמישי וביום שישי",
+    "molad": "המולד יהיה ביום רביעי, בשעה 11 ו-11 דקות בבוקר ו-4 חלקים"
+   }
+  },
+  "tefillah": [
+   {
+    "id": "geshem",
+    "text": "משיב הרוח ומוריד הגשם",
+    "emphasis": "normal"
+   },
+   {
+    "id": "talUmatar",
+    "text": "ותן טל ומטר לברכה",
+    "emphasis": "normal"
+   }
+  ],
+  "omer": null,
+  "chanukahTonight": 1,
+  "holidaysToday": [],
+  "learning": {
+   "dafYomi": "דף יומי: ערכין דף י״ז",
+   "mishnaYomi": "נגעים 5:4-5",
+   "rambam": "הלכות שחיטה פרק ז",
+   "nachYomi": "יחזקאל ל״א",
+   "yerushalmi": "ירושלמי סנהדרין דף מו",
+   "tehillim": "תהלים קי״ג-קי״ח",
+   "chofetzChaim": "הלכות לשון הרע 10.11-10.12"
+  }
+ },
+ "omer": {
+  "day": "ליל שלישי",
+  "date": "כ״ז ניסן תשפ״ז",
+  "time": "20:30",
+  "zm": {
+   "alot": "04:33",
+   "misheyakir": "04:58",
+   "sunrise": "05:51",
+   "shmaMGA": "08:39",
+   "shmaGRA": "09:14",
+   "tfilaMGA": "09:58",
+   "tfilaGRA": "10:22",
+   "chatzot": "12:37",
+   "minchaGedola": "13:11",
+   "minchaKetana": "16:34",
+   "plag": "17:58",
+   "sunset": "19:23",
+   "tzeit": "20:01",
+   "tzeitRT": "20:35",
+   "chatzotNight": "00:37"
+  },
+  "shabbat": {
+   "date": "א׳ אייר",
+   "name": "פרשת קדשים",
+   "titles": [
+    "שבת ראש חודש"
+   ],
+   "candles": "19:08",
+   "havdalah": "20:05",
+   "rt": "20:39",
+   "torah": "ויקרא יט:א-כ:כז; במדבר כח:ט-טו",
+   "haftara": "ישעיהו סו:א-כד",
+   "mevarchim": null
+  },
+  "tefillah": [
+   {
+    "id": "geshem",
+    "text": "מוריד הטל",
+    "emphasis": "reminder",
+    "note": "שימו לב: 30 הימים הראשונים"
+   },
+   {
+    "id": "talUmatar",
+    "text": "ותן ברכה",
+    "emphasis": "reminder",
+    "note": "שימו לב: 30 הימים הראשונים"
+   },
+   {
+    "id": "tachanun",
+    "text": "אין אומרים תחנון",
+    "emphasis": "normal"
+   }
+  ],
+  "omer": {
+   "day": 12,
+   "weeks": 1,
+   "days": 5,
+   "text": "היום שנים עשר יום, שהם שבוע אחד וחמשה ימים לעומר",
+   "sefira": "הוד שבגבורה",
+   "short": "י״ב לעומר"
+  },
+  "chanukahTonight": null,
+  "holidaysToday": [
+   "יום השואה"
+  ],
+  "learning": {
+   "dafYomi": "דף יומי: נדה דף ל״ח",
+   "mishnaYomi": "מקוואות 5:4-5",
+   "rambam": "הלכות כלי המקדש והעובדין בו פרק ז",
+   "nachYomi": "תהלים ס״ו",
+   "yerushalmi": "ירושלמי פאה דף ב",
+   "tehillim": "תהלים 119:97-119:176",
+   "chofetzChaim": "הלכות רכילות 6.5-6.6"
+  }
+ }
+}

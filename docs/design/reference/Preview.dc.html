@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>תצוגה חיה</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Suez+One&amp;family=David+Libre:wght@500;700&amp;family=Heebo:wght@500;700;800&amp;family=Rubik:wght@400;500;700;800&amp;family=Assistant:wght@400;600;800&amp;display=swap">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div dir="rtl" style="width: 1920px; height: 1240px; background: #1B1B1F; font-family: 'Heebo', sans-serif; display: flex; flex-direction: column">
+  <div style="height: 160px; box-sizing: border-box; padding: 16px 30px; display: flex; flex-direction: column; gap: 12px; color: #F2F2F2">
+    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+      <span style="font-size: 20px; color: #B9B9C2; margin-inline-end: 6px">ערכה:</span>
+      <sc-for list="{{themes}}" as="th" hint-placeholder-count="10">
+        <button type="button" onClick="{{th.pick}}" style="font-size: 20px; padding: 8px 16px; min-height: 44px; border-radius: 999px; border: 2px solid {{th.border}}; background: {{th.bg}}; color: {{th.fg}}">{{th.label}}</button>
+      </sc-for>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+      <span style="font-size: 20px; color: #B9B9C2">תרחיש:</span>
+      <sc-for list="{{scenarios}}" as="sc" hint-placeholder-count="3">
+        <button type="button" onClick="{{sc.pick}}" style="font-size: 18px; padding: 6px 12px; min-height: 44px; border-radius: 8px; border: 2px solid #E0B354; background: {{sc.bg}}; color: {{sc.fg}}">{{sc.label}}</button>
+      </sc-for>
+      <button type="button" onClick="{{toggle}}" style="font-size: 20px; font-weight: 700; padding: 8px 20px; min-height: 44px; border-radius: 10px; border: 0; background: #E0B354; color: #1B1B1F">{{playLabel}}</button>
+      <span style="font-size: 20px; color: #B9B9C2; margin-inline: 8px">מסך:</span>
+      <sc-for list="{{screens}}" as="sc" hint-placeholder-count="13">
+        <button type="button" onClick="{{sc.pick}}" style="font-size: 18px; padding: 6px 12px; min-height: 44px; border-radius: 8px; border: 0; background: {{sc.bg}}; color: {{sc.fg}}">{{sc.label}}</button>
+      </sc-for>
+    </div>
+  </div>
+  <div style="width: 1920px; height: 1080px">
+    <dc-import name="Board" theme="{{theme}}" screen="{{screen}}" scenario="{{scenario}}" hint-size="1920px,1080px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1240}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { theme: 'heichal', idx: 0, playing: true, scenario: 'winter' };
+  }
+  // Only screens that are TRUE for the scenario's date rotate (no Omer in Kislev, no Chanukah in Nisan).
+  screensFor(scenario) {
+    const ALL = [['main', 'ראשי'], ['zmanim', 'זמנים'], ['prayers', 'תפילות'], ['shabbat', 'שבת'], ['today', 'בתפילה היום'], ['messages', 'הודעות'], ['memorial', 'נר נשמה'], ['learning', 'לימוד'], ['shiurim', 'שיעורים'], ['mazaltov', 'מזל טוב'], ['donors', 'תורמים'], ['omer', 'עומר'], ['chanukah', 'חנוכה']];
+    return ALL.filter(([id]) => (id !== 'omer' || scenario === 'omer') && (id !== 'chanukah' || scenario === 'chanukah'));
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      if (this.state.playing) this.setState({ idx: (this.state.idx + 1) % this.screensFor(this.state.scenario).length });
+    }, 5000);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const T = [['heichal', 'היכל'], ['yerushalayim', 'ירושלים'], ['etz', 'עץ וקלף'], ['shayish', 'שיש ועמודים'], ['malchut', 'מלכותי בורדו'], ['techelet', 'תכלת ולבן'], ['kesef', 'כסף ומלכות'], ['zahav', 'זהב ושמנת'], ['zayit', 'זית'], ['moderni', 'מודרני']];
+    const SCN = [['winter', 'יום חול: שני כ׳ כסלו'], ['chanukah', 'ערב חנוכה: שישי כ״ד כסלו'], ['omer', 'ספירת העומר: ליל כ״ז ניסן']];
+    const { theme, playing, scenario } = this.state;
+    const S = this.screensFor(scenario);
+    const idx = this.state.idx % S.length;
+    return {
+      theme, scenario, screen: S[idx][0], playLabel: playing ? 'עצור החלפה' : 'הפעל החלפה (5 שנ׳)',
+      toggle: () => this.setState({ playing: !playing }),
+      scenarios: SCN.map(([id, label]) => ({ label, pick: () => this.setState({ scenario: id, idx: 0 }),
+        bg: id === scenario ? '#E0B354' : 'transparent', fg: id === scenario ? '#1B1B1F' : '#F2F2F2' })),
+      themes: T.map(([id, label]) => ({ label, pick: () => this.setState({ theme: id }),
+        bg: id === theme ? '#E0B354' : 'transparent', fg: id === theme ? '#1B1B1F' : '#F2F2F2', border: id === theme ? '#E0B354' : '#55555E' })),
+      screens: S.map(([id, label], i) => ({ label, pick: () => this.setState({ idx: i, playing: false }),
+        bg: i === idx ? '#F2F2F2' : '#2C2C33', fg: i === idx ? '#1B1B1F' : '#D6D6DD' })),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+/* Shared look for the spike pages. Dark, high-contrast, readable from across a room. */
+:root {
+  --bg: #08131f;
+  --panel: #0f2133;
+  --panel-2: #142b42;
+  --line: #24425f;
+  --text: #eef3f8;
+  --muted: #93a8bd;
+  --accent: #f4d35e;
+  --ok: #4ade80;
+  --bad: #ff5c5c;
+  --warn: #fbbf24;
+  --focus: #38bdf8;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans Hebrew", "Noto Sans", Roboto, "Segoe UI", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+code, .mono, [dir="ltr"].mono {
+  font-family: "Roboto Mono", "Noto Sans Mono", Menlo, Consolas, monospace;
+}
+
+.muted { color: var(--muted); }
+.ok { color: var(--ok); }
+.bad { color: var(--bad); }
+.warn { color: var(--warn); }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+button, .btn {
+  font: inherit;
+  color: var(--bg);
+  background: var(--accent);
+  border: 0;
+  border-radius: 10px;
+  padding: 0.5em 1.1em;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+button.secondary, .btn.secondary {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+/* D-pad focus must be unmistakable on a TV */
+button:focus, .btn:focus, a:focus {
+  outline: 4px solid var(--focus);
+  outline-offset: 3px;
+}
+
+dl.kv {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25em 1em;
+  margin: 0;
+}
+dl.kv dt { color: var(--muted); }
+dl.kv dd { margin: 0; overflow-wrap: anywhere; }
+
+ul.events { list-style: none; margin: 0; padding: 0; }
+ul.events li.ev {
+  padding: 0.35em 0;
+  border-bottom: 1px solid var(--line);
+}
+ul.events li.ev.warn .ev-reason { color: var(--warn); }
+.ev-time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.ev-code { color: var(--muted); font-size: 0.8em; }
+.ev-detail {
+  color: var(--muted);
+  font-size: 0.75em;
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-family: "Roboto Mono", "Noto Sans Mono", Menlo, Consolas, monospace;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.1em 0.6em;
+  border-radius: 999px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  font-size: 0.85em;
+}
+.pill.ok { border-color: var(--ok); }
+.pill.bad { border-color: var(--bad); }
+
+.toast {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 6%;
+  margin: 0 auto;
+  width: max-content;
+  max-width: 80%;
+  padding: 0.6em 1.2em;
+  background: var(--panel-2);
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; }

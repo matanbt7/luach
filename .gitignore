@@ -1,0 +1,20 @@
+node_modules/
+dist/
+coverage/
+.venv/
+*.log
+.DS_Store
+# Android
+apps/**/build/
+apps/**/.gradle/
+apps/**/local.properties
+*.apk
+*.aab
+# Electron
+apps/windows/out/
+# test artifacts
+e2e/test-results/
+e2e/playwright-report/
+lab/verify/*.csv
+.luach-data/
+*.tsbuildinfo

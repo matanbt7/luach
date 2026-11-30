@@ -1,0 +1,605 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "step": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8
+    },
+    "draft": {
+      "type": "object",
+      "properties": {
+        "shul": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]*$"
+            },
+            "logoAssetId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "location": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "city",
+                "manual"
+              ]
+            },
+            "cityId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$"
+            },
+            "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "lon": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "elevation": {
+              "type": "number",
+              "minimum": -500,
+              "maximum": 9000
+            },
+            "useElevation": {
+              "type": "boolean"
+            },
+            "tzid": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[A-Za-z]+(?:[/_+-][A-Za-z0-9]+)*$"
+            },
+            "il": {
+              "type": "boolean"
+            },
+            "walledCity": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "community": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string",
+              "enum": [
+                "ashkenaz",
+                "sefard",
+                "edot",
+                "chassidic",
+                "chabad",
+                "teiman"
+              ]
+            },
+            "zmanimProfile": {
+              "type": "string",
+              "enum": [
+                "gra",
+                "orHachaim",
+                "chazonShamayim",
+                "baalHatanya"
+              ]
+            },
+            "omerWord": {
+              "type": "string",
+              "enum": [
+                "לעומר",
+                "בעומר"
+              ]
+            },
+            "kiddushLevanaDays": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "const": 3
+                },
+                {
+                  "type": "number",
+                  "const": 7
+                }
+              ]
+            },
+            "showModern": {
+              "type": "boolean"
+            },
+            "tachanunNewDays": {
+              "type": "string",
+              "enum": [
+                "say",
+                "skip",
+                "community"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "shabbat": {
+          "type": "object",
+          "properties": {
+            "candleMins": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 90
+            },
+            "motzash": {
+              "type": "object",
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "deg",
+                    "mins",
+                    "rt",
+                    "orHachaim30"
+                  ]
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 180
+                }
+              },
+              "required": [
+                "method"
+              ],
+              "additionalProperties": false
+            },
+            "mode": {
+              "type": "object",
+              "properties": {
+                "policy": {
+                  "type": "string",
+                  "enum": [
+                    "fixed",
+                    "rotate",
+                    "off"
+                  ]
+                },
+                "rotateSec": {
+                  "type": "integer",
+                  "minimum": 60,
+                  "maximum": 3600
+                },
+                "approvedBy": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]*$"
+                },
+                "showClock": {
+                  "type": "boolean"
+                },
+                "enterLeadMin": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 180
+                },
+                "exitLagMin": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 180
+                }
+              },
+              "required": [
+                "policy",
+                "rotateSec",
+                "showClock",
+                "enterLeadMin",
+                "exitLagMin"
+              ],
+              "additionalProperties": false
+            },
+            "earlyShabbat": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "enterAt": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "fixed"
+                        },
+                        "at": {
+                          "type": "string",
+                          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "at"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "relative"
+                        },
+                        "zman": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,39}$"
+                        },
+                        "offsetMin": {
+                          "type": "integer",
+                          "minimum": -240,
+                          "maximum": 240
+                        },
+                        "round": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "const": 0
+                            },
+                            {
+                              "type": "number",
+                              "const": 1
+                            },
+                            {
+                              "type": "number",
+                              "const": 5
+                            },
+                            {
+                              "type": "number",
+                              "const": 10
+                            },
+                            {
+                              "type": "number",
+                              "const": 15
+                            }
+                          ]
+                        },
+                        "roundDir": {
+                          "type": "string",
+                          "enum": [
+                            "down",
+                            "up",
+                            "nearest"
+                          ]
+                        },
+                        "weekFixed": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "zman",
+                        "offsetMin",
+                        "round",
+                        "roundDir",
+                        "weekFixed"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "fromMonthDay": {
+                  "type": "string",
+                  "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+                },
+                "toMonthDay": {
+                  "type": "string",
+                  "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+                }
+              },
+              "required": [
+                "enabled",
+                "enterAt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "zmanim": {
+          "type": "object",
+          "properties": {
+            "shown": {
+              "maxItems": 40,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_]{0,39}$"
+              }
+            },
+            "offsets": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_]{0,39}$"
+              },
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": -120,
+                "maximum": 120
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "prayers": {
+          "maxItems": 60,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,40}$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60,
+                "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]*$"
+              },
+              "dayTypes": {
+                "minItems": 1,
+                "maxItems": 17,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "weekday",
+                    "sunday",
+                    "monday",
+                    "tuesday",
+                    "wednesday",
+                    "thursday",
+                    "friday",
+                    "shabbat",
+                    "motzash",
+                    "erevYomTov",
+                    "yomTov",
+                    "cholHamoed",
+                    "roshChodesh",
+                    "fast",
+                    "tishaBav",
+                    "chanukah",
+                    "purim"
+                  ]
+                }
+              },
+              "time": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "fixed"
+                      },
+                      "at": {
+                        "type": "string",
+                        "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "at"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "relative"
+                      },
+                      "zman": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z][A-Za-z0-9_]{0,39}$"
+                      },
+                      "offsetMin": {
+                        "type": "integer",
+                        "minimum": -240,
+                        "maximum": 240
+                      },
+                      "round": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "const": 0
+                          },
+                          {
+                            "type": "number",
+                            "const": 1
+                          },
+                          {
+                            "type": "number",
+                            "const": 5
+                          },
+                          {
+                            "type": "number",
+                            "const": 10
+                          },
+                          {
+                            "type": "number",
+                            "const": 15
+                          }
+                        ]
+                      },
+                      "roundDir": {
+                        "type": "string",
+                        "enum": [
+                          "down",
+                          "up",
+                          "nearest"
+                        ]
+                      },
+                      "weekFixed": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "zman",
+                      "offsetMin",
+                      "round",
+                      "roundDir",
+                      "weekFixed"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "dayTypes",
+              "time"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "screens": {
+          "maxItems": 40,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-zA-Z0-9_-]{0,39}$"
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "order": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999
+              },
+              "durationSec": {
+                "type": "object",
+                "properties": {
+                  "weekday": {
+                    "type": "integer",
+                    "minimum": 5,
+                    "maximum": 3600
+                  },
+                  "erev": {
+                    "type": "integer",
+                    "minimum": 5,
+                    "maximum": 3600
+                  },
+                  "holy": {
+                    "type": "integer",
+                    "minimum": 60,
+                    "maximum": 3600
+                  }
+                },
+                "required": [
+                  "weekday",
+                  "erev",
+                  "holy"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "enabled",
+              "order",
+              "durationSec"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "display": {
+          "type": "object",
+          "properties": {
+            "theme": {
+              "type": "string",
+              "enum": [
+                "heichal",
+                "yerushalayim",
+                "etz",
+                "shayish",
+                "malchut",
+                "techelet",
+                "kesef",
+                "zahav",
+                "zayit",
+                "moderni"
+              ]
+            },
+            "dimFrom": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+            },
+            "dimTo": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "remotePinHash": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]{1,20}\\$[A-Za-z0-9+/=$._-]{8,200}$"
+        },
+        "alerts": {
+          "type": "object",
+          "properties": {
+            "oref": {
+              "type": "boolean"
+            },
+            "areas": {
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80,
+                "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]*$"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "updatedBy": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]*$"
+    },
+    "done": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "step",
+    "draft",
+    "updatedBy"
+  ],
+  "additionalProperties": false,
+  "title": "wizard.v1",
+  "x-luach-rules": []
+}

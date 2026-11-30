@@ -1,0 +1,72 @@
+Jerusalem 2027-05-31 alos 16.1: hebcal=04:09:11 kz=04:09:11
+Jerusalem 2027-05-31 misheyakir 11.5: hebcal=04:36:20 kz=04:36:20
+Jerusalem 2027-05-31 sunrise: hebcal=05:34:43 kz=05:34:43
+Jerusalem 2027-05-31 sof zman shma GRA: hebcal=09:05:47 kz=09:05:47
+Jerusalem 2027-05-31 sof zman shma MGA: hebcal=08:29:46 kz=08:29:47
+Jerusalem 2027-05-31 sof zman tfila GRA: hebcal=10:16:08 kz=10:16:08
+Jerusalem 2027-05-31 chatzot: hebcal=12:36:51 kz=12:36:39
+Jerusalem 2027-05-31 mincha gedola: hebcal=13:12:01 kz=13:12:01
+Jerusalem 2027-05-31 mincha ketana: hebcal=16:43:05 kz=16:43:05
+Jerusalem 2027-05-31 plag: hebcal=18:11:02 kz=18:11:02
+Jerusalem 2027-05-31 sunset: hebcal=19:38:58 kz=19:38:58
+Jerusalem 2027-05-31 tzeit 8.5: hebcal=20:20:28 kz=20:20:28
+Tel Aviv 2027-05-31 alos 16.1: hebcal=04:09:50 kz=04:09:50
+Tel Aviv 2027-05-31 misheyakir 11.5: hebcal=04:37:09 kz=04:37:09
+Tel Aviv 2027-05-31 sunrise: hebcal=05:35:49 kz=05:35:49
+Tel Aviv 2027-05-31 sof zman shma GRA: hebcal=09:07:15 kz=09:07:15
+Tel Aviv 2027-05-31 sof zman shma MGA: hebcal=08:31:14 kz=08:31:15
+Tel Aviv 2027-05-31 sof zman tfila GRA: hebcal=10:17:43 kz=10:17:43
+Tel Aviv 2027-05-31 chatzot: hebcal=12:38:40 kz=12:38:28
+Tel Aviv 2027-05-31 mincha gedola: hebcal=13:13:54 kz=13:13:54
+Tel Aviv 2027-05-31 mincha ketana: hebcal=16:45:19 kz=16:45:19
+Tel Aviv 2027-05-31 plag: hebcal=18:13:25 kz=18:13:25
+Tel Aviv 2027-05-31 sunset: hebcal=19:41:31 kz=19:41:31
+Tel Aviv 2027-05-31 tzeit 8.5: hebcal=20:23:12 kz=20:23:12
+Bnei Brak 2027-05-31 alos 16.1: hebcal=04:09:37 kz=04:09:37
+Bnei Brak 2027-05-31 misheyakir 11.5: hebcal=04:36:57 kz=04:36:57
+Bnei Brak 2027-05-31 sunrise: hebcal=05:35:37 kz=05:35:37
+Bnei Brak 2027-05-31 sof zman shma GRA: hebcal=09:07:02 kz=09:07:02
+Bnei Brak 2027-05-31 sof zman shma MGA: hebcal=08:31:02 kz=08:31:02
+Bnei Brak 2027-05-31 sof zman tfila GRA: hebcal=10:17:30 kz=10:17:30
+Bnei Brak 2027-05-31 chatzot: hebcal=12:38:27 kz=12:38:15
+Bnei Brak 2027-05-31 mincha gedola: hebcal=13:13:41 kz=13:13:41
+Bnei Brak 2027-05-31 mincha ketana: hebcal=16:45:07 kz=16:45:07
+Bnei Brak 2027-05-31 plag: hebcal=18:13:12 kz=18:13:12
+Bnei Brak 2027-05-31 sunset: hebcal=19:41:18 kz=19:41:18
+Bnei Brak 2027-05-31 tzeit 8.5: hebcal=20:22:59 kz=20:22:59
+Haifa 2027-05-31 alos 16.1: hebcal=04:06:04 kz=04:06:04
+Haifa 2027-05-31 misheyakir 11.5: hebcal=04:33:50 kz=04:33:50
+Haifa 2027-05-31 sunrise: hebcal=05:33:14 kz=05:33:14
+Haifa 2027-05-31 sof zman shma GRA: hebcal=09:05:32 kz=09:05:32
+Haifa 2027-05-31 sof zman shma MGA: hebcal=08:29:32 kz=08:29:32
+Haifa 2027-05-31 sof zman tfila GRA: hebcal=10:16:18 kz=10:16:18
+Haifa 2027-05-31 chatzot: hebcal=12:37:50 kz=12:37:38
+Haifa 2027-05-31 mincha gedola: hebcal=13:13:13 kz=13:13:13
+Haifa 2027-05-31 mincha ketana: hebcal=16:45:32 kz=16:45:32
+Haifa 2027-05-31 plag: hebcal=18:13:59 kz=18:13:59
+Haifa 2027-05-31 sunset: hebcal=19:42:27 kz=19:42:27
+Haifa 2027-05-31 tzeit 8.5: hebcal=20:24:38 kz=20:24:38
+New York 2027-05-31 alos 16.1: hebcal=03:42:41 kz=03:42:41
+New York 2027-05-31 misheyakir 11.5: hebcal=04:17:39 kz=04:17:39
+New York 2027-05-31 sunrise: hebcal=05:27:37 kz=05:27:37
+New York 2027-05-31 sof zman shma GRA: hebcal=09:10:46 kz=09:10:46
+New York 2027-05-31 sof zman shma MGA: hebcal=08:34:46 kz=08:34:46
+New York 2027-05-31 sof zman tfila GRA: hebcal=10:25:09 kz=10:25:09
+New York 2027-05-31 chatzot: hebcal=12:53:55 kz=12:53:39
+New York 2027-05-31 mincha gedola: hebcal=13:31:07 kz=13:31:07
+New York 2027-05-31 mincha ketana: hebcal=17:14:15 kz=17:14:15
+New York 2027-05-31 plag: hebcal=18:47:14 kz=18:47:14
+New York 2027-05-31 sunset: hebcal=20:20:13 kz=20:20:13
+New York 2027-05-31 tzeit 8.5: hebcal=21:09:27 kz=21:09:27
+London 2027-05-31 alos 16.1: hebcal=01:38:37 kz=01:38:37
+London 2027-05-31 misheyakir 11.5: hebcal=03:05:23 kz=03:05:23
+London 2027-05-31 sunrise: hebcal=04:50:06 kz=04:50:06
+London 2027-05-31 sof zman shma GRA: hebcal=08:54:19 kz=08:54:19
+London 2027-05-31 sof zman shma MGA: hebcal=08:18:18 kz=08:18:19
+London 2027-05-31 sof zman tfila GRA: hebcal=10:15:43 kz=10:15:43
+London 2027-05-31 chatzot: hebcal=12:58:31 kz=12:58:07
+London 2027-05-31 mincha gedola: hebcal=13:39:13 kz=13:39:13
+London 2027-05-31 mincha ketana: hebcal=17:43:26 kz=17:43:26
+London 2027-05-31 plag: hebcal=19:25:11 kz=19:25:11
+London 2027-05-31 sunset: hebcal=21:06:56 kz=21:06:56
+London 2027-05-31 tzeit 8.5: hebcal=22:17:22 kz=22:17:22

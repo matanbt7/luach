@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "data": {}
+  },
+  "required": [
+    "schemaVersion",
+    "data"
+  ],
+  "additionalProperties": false,
+  "title": "doc-put-request",
+  "x-luach-rules": []
+}

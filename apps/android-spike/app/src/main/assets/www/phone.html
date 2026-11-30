@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08131f">
+<title>הטלוויזיה – בדיקת חיבור</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="spike.css">
+<style>
+  body { padding: 16px; padding-bottom: calc(16px + env(safe-area-inset-bottom)); font-size: 16px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; color: var(--accent); }
+  .panel { padding: 14px 16px; margin-top: 14px; }
+  .panel h2 { margin: 0 0 8px; font-size: 1rem; color: var(--muted); font-weight: 600; }
+  #drift { font-size: 3rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  #drift.big-bad { font-size: 4rem; color: var(--bad); }
+  #driftText { margin-top: 4px; }
+  .clocks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; text-align: center; }
+  .clocks div { background: var(--panel-2); border-radius: 10px; padding: 8px; }
+  .clocks b { display: block; font-size: 1.4rem; direction: ltr; font-variant-numeric: tabular-nums; }
+  button { min-height: 44px; width: 100%; margin-top: 12px; }
+  dl.kv { font-size: 0.9rem; }
+  ul.events { font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<h1>חיבור לטלוויזיה</h1>
+<div class="muted" id="who">מתחבר…</div>
+
+<section class="panel" aria-label="סטיית שעון">
+  <h2>סטיית השעון של הטלוויזיה לעומת הטלפון</h2>
+  <div id="drift">…</div>
+  <div id="driftText" class="muted"></div>
+  <div class="clocks">
+    <div><span class="muted">טלוויזיה</span><b id="tvClock">--:--:--</b></div>
+    <div><span class="muted">טלפון</span><b id="phoneClock">--:--:--</b></div>
+  </div>
+  <dl class="kv" style="margin-top:12px">
+    <dt>זמן תגובה (חציון)</dt><dd id="latency" dir="ltr">—</dd>
+    <dt>זמן תגובה (מינימום)</dt><dd id="latencyMin" dir="ltr">—</dd>
+    <dt>סטייה לפי השרת</dt><dd id="serverDrift" dir="ltr">—</dd>
+    <dt>עדכון חי (SSE)</dt><dd id="sse">—</dd>
+  </dl>
+  <button id="btnMeasure">מדוד שוב</button>
+</section>
+
+<section class="panel" aria-label="פרטי מכשיר">
+  <h2>פרטי המכשיר</h2>
+  <dl class="kv" id="info"><dt>טוען…</dt><dd></dd></dl>
+</section>
+
+<section class="panel" aria-label="בדיקה עצמית">
+  <h2>בדיקה עצמית אחרונה (בתוך ה-WebView של הטלוויזיה)</h2>
+  <div id="selftest" class="muted">—</div>
+</section>
+
+<section class="panel" aria-label="אירועים">
+  <h2>אירועי אתחול / הפעלה</h2>
+  <ul class="events" id="events"></ul>
+  <a class="btn secondary" href="/api/events.jsonl" style="margin-top:12px">הורדת היומן המלא (jsonl)</a>
+</section>
+
+<script src="common.js"></script>
+<script>
+(function () {
+  'use strict';
+  var S = window.Spike;
+  var $ = function (id) { return document.getElementById(id); };
+  var SAMPLES = 7;
+  var offsetMs = null; // TV clock minus phone clock, best estimate
+
+  function hms(ms) {
+    var d = new Date(ms);
+    return S.pad2(d.getHours()) + ':' + S.pad2(d.getMinutes()) + ':' + S.pad2(d.getSeconds());
+  }
+
+  setInterval(function () {
+    var now = Date.now();
+    $('phoneClock').textContent = hms(now);
+    if (offsetMs !== null) $('tvClock').textContent = hms(now + offsetMs);
+  }, 250);
+
+  // ---------------------------------------------------------------- clock drift via /api/ping
+  // NTP-style: offset = deviceNow - midpoint(send, receive); keep the sample with the lowest RTT.
+  function pingOnce(prevRtt) {
+    var t0 = Date.now(), p0 = performance.now();
+    return S.api('/api/ping', { method: 'POST', body: { clientNow: t0, prevRttMs: prevRtt } }).then(function (r) {
+      var rtt = performance.now() - p0;
+      return { rtt: rtt, offset: r.deviceNow - (t0 + rtt / 2), serverDrift: r.driftMs };
+    });
+  }
+
+  function measure() {
+    $('btnMeasure').disabled = true;
+    $('drift').textContent = 'מודד…';
+    var samples = [];
+    var chain = Promise.resolve(null);
+    for (var i = 0; i < SAMPLES; i++) {
+      chain = chain.then(function (prevRtt) {
+        return pingOnce(prevRtt).then(function (s) {
+          samples.push(s);
+          return new Promise(function (res) { setTimeout(function () { res(Math.round(s.rtt)); }, 150); });
+        });
+      });
+    }
+    return chain.then(function () {
+      var best = samples.slice().sort(function (a, b) { return a.rtt - b.rtt; })[0];
+      var rtts = samples.map(function (s) { return s.rtt; }).sort(function (a, b) { return a - b; });
+      offsetMs = best.offset;
+      showDrift(best.offset);
+      $('latency').textContent = Math.round(rtts[Math.floor(rtts.length / 2)]) + ' ms';
+      $('latencyMin').textContent = Math.round(rtts[0]) + ' ms';
+      $('serverDrift').textContent = (best.serverDrift / 1000).toFixed(2) + ' s (כולל השהיה חד-כיוונית)';
+    }).catch(function (e) {
+      $('drift').textContent = 'שגיאה';
+      $('driftText').textContent = e.message;
+    }).then(function () {
+      $('btnMeasure').disabled = false;
+    });
+  }
+
+  function showDrift(ms) {
+    var sec = ms / 1000;
+    var abs = Math.abs(sec);
+    var el = $('drift');
+    // number isolated as LTR so the sign stays on its left; unit follows in RTL
+    el.innerHTML = '<span dir="ltr">' + (sec >= 0 ? '+' : '−') + abs.toFixed(abs < 10 ? 1 : 0) + '</span> שנ׳';
+    el.className = abs > 60 ? 'big-bad' : abs > 5 ? 'warn' : 'ok';
+    var txt;
+    if (abs < 1) txt = 'השעונים מסונכרנים.';
+    else txt = 'שעון הטלוויזיה ' + (sec > 0 ? 'מקדים' : 'מאחר') + ' ב-' + S.fmtDuration(abs * 1000) + ' לעומת הטלפון.';
+    if (abs > 60) txt += ' ⚠ סטייה של יותר מדקה – זמני תפילה יוצגו לא נכון!';
+    $('driftText').textContent = txt;
+  }
+
+  // ---------------------------------------------------------------- info
+  function yesNo(b) { return b ? '<span class="ok">כן</span>' : '<span class="bad">לא</span>'; }
+  function row(k, v, ltr) { return '<dt>' + S.esc(k) + '</dt><dd' + (ltr ? ' dir="ltr"' : '') + '>' + v + '</dd>'; }
+
+  function loadInfo() {
+    var t = performance.now();
+    return S.api('/api/info').then(function (i) {
+      var wv = i.webview || {};
+      $('who').textContent = i.manufacturer + ' ' + i.model + ' · ' + location.host;
+      var beat = i.heartbeat || {};
+      var html = '';
+      html += row('Android', S.esc(i.android.release + ' (SDK ' + i.android.sdk + ')'), true);
+      html += row('WebView', S.esc((wv.package || '?') + ' ' + (wv.version || '?')), true);
+      html += row('גרסת אפליקציה', S.esc(i.appVersion), true);
+      html += row('זמן מאז אתחול', S.esc(S.fmtDuration(i.elapsedRealtime)), true);
+      html += row('מס׳ אתחולים', S.esc(i.bootCount), true);
+      html += row('אזור זמן', S.esc(i.timeZone), true);
+      html += row('שעון אוטומטי', yesNo(i.autoTime === 1));
+      html += row('הרשאת חלון-על', yesNo(i.canDrawOverlays));
+      html += row('אפליקציית בית', yesNo(i.homeAliasEnabled));
+      html += row('הלוח חי (דופק)', beat.agoMs == null ? '<span class="bad">אין דופק</span>' :
+        (beat.agoMs < 90000 ? '<span class="ok">לפני ' + Math.round(beat.agoMs / 1000) + ' שנ׳</span>' :
+          '<span class="bad">לפני ' + S.esc(S.fmtDuration(beat.agoMs)) + '</span>'));
+      html += row('כתובות', S.esc((i.lanUrls || []).join(' ')), true);
+      html += row('זמן טעינת info', Math.round(performance.now() - t) + ' ms', true);
+      $('info').innerHTML = html;
+      S.renderEvents($('events'), i.events, 50);
+    }).catch(function (e) {
+      $('who').innerHTML = '<span class="bad">אין חיבור לטלוויזיה: ' + S.esc(e.message) + '</span>';
+    });
+  }
+
+  function loadSelftest() {
+    return S.api('/api/selftest-result', { allow404: true }).then(function (r) {
+      if (!r) { $('selftest').textContent = 'לא הורצה עדיין'; return; }
+      var res = r.result || {};
+      var cls = r.status === 'pass' ? 'ok' : r.status === 'bundle-missing' ? 'warn' : 'bad';
+      $('selftest').innerHTML = '<span class="' + cls + '">' + S.esc(r.status) + '</span>' +
+        (r.result ? ' · ' + S.esc(res.passed) + ' עברו, ' + S.esc(res.failed) + ' נכשלו' : '') +
+        ' · ' + S.esc(S.fmtDateTime(r.receivedAt)) +
+        ' · Chrome ' + S.esc(S.chromeVersion(r.userAgent) || '?');
+    }).catch(function () { /* ignore */ });
+  }
+
+  // ---------------------------------------------------------------- SSE over the LAN
+  var ticks = 0;
+  if (typeof EventSource !== 'undefined') {
+    var es = new EventSource('/api/sse');
+    es.addEventListener('tick', function () {
+      ticks++;
+      $('sse').innerHTML = '<span class="ok">מחובר · ' + ticks + ' עדכונים</span>';
+    });
+    es.onerror = function () { $('sse').innerHTML = '<span class="bad">מנותק, מתחבר מחדש…</span>'; };
+  }
+
+  $('btnMeasure').addEventListener('click', measure);
+  loadInfo().then(measure);
+  loadSelftest();
+  setInterval(loadInfo, 15000);
+  setInterval(loadSelftest, 60000);
+})();
+</script>
+</body>
+</html>

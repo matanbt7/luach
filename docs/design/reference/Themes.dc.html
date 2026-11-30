@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>10 ערכות עיצוב</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Suez+One&amp;family=David+Libre:wght@500;700&amp;family=Heebo:wght@500;700;800&amp;family=Rubik:wght@400;500;700;800&amp;family=Assistant:wght@400;600;800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div dir="rtl" style="width: 1900px; height: 3150px; box-sizing: border-box; padding: 60px; background: #F3EFE6; font-family: 'Heebo', sans-serif; color: #2A2A2A; display: flex; flex-direction: column; gap: 30px">
+  <div style="display: flex; flex-direction: column; gap: 6px; height: 90px">
+    <h1 style="margin: 0; font-family: 'Frank Ruhl Libre', serif; font-weight: 900; font-size: 52px">10 ערכות עיצוב לבחירה</h1>
+    <p style="margin: 0; font-size: 24px; color: #5A5A5A">הגבאי בוחר ערכה בהתקנה או בהגדרות, וכל המסכים המתחלפים מתחלפים איתה. כאן מוצג המסך הראשי בכל ערכה.</p>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 50px">
+    <sc-for list="{{themes}}" as="th" hint-placeholder-count="10">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; align-items: baseline; gap: 14px; height: 44px">
+          <span style="font-family: 'Frank Ruhl Libre', serif; font-weight: 900; font-size: 34px">{{th.n}}. {{th.label}}</span>
+          <span style="font-size: 20px; color: #5A5A5A">{{th.desc}}</span>
+        </div>
+        <div style="position: relative; width: 864px; height: 486px; overflow: hidden; border-radius: 14px; box-shadow: 0 6px 24px rgba(0,0,0,0.18)">
+          <div style="position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; transform: scale(0.45); transform-origin: 0 0">
+            <dc-import name="Board" theme="{{th.id}}" screen="main" hint-size="1920px,1080px"></dc-import>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1900,"height":3150}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const list = [
+      ['heichal', 'היכל', 'פרוכת כחולה, שמיים ומסגרות זהב'],
+      ['yerushalayim', 'ירושלים', 'אבן ירושלמית, קשתות וקו רקיע'],
+      ['etz', 'עץ וקלף', 'מסגרת עץ, קלף ובורדו'],
+      ['shayish', 'שיש ועמודים', 'שיש לבן, עמודי זהב ובורדו'],
+      ['malchut', 'מלכותי בורדו', 'קטיפה בורדו וזהב, כרטיסי שמנת'],
+      ['techelet', 'תכלת ולבן', 'פסי טלית, בהיר ונקי'],
+      ['kesef', 'כסף ומלכות', 'כחול מלכותי, דמשק וכסף'],
+      ['zahav', 'זהב ושמנת', 'קשת זהב ומרכז כחול לילה'],
+      ['zayit', 'זית וארץ ישראל', 'ענפי זית, חול וזית'],
+      ['moderni', 'מודרני נקי', 'נקי ומודרני, לקהילות צעירות'],
+    ];
+    return { themes: list.map(([id, label, desc], i) => ({ id, label, desc, n: i + 1 })) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "@luach/contract",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "export-schema": "tsx scripts/export-json-schema.ts",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": { "zod": "^4.6.7" }
+}

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בדיקה עצמית – ספייק טלוויזיה</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="spike.css">
+<style>
+  html { font-size: 1.1vw; }
+  body { padding: 3vh 3vw; }
+  h1 { margin: 0 0 0.5rem; color: var(--accent); font-size: 1.8rem; }
+  #status { font-size: 2.2rem; font-weight: 700; margin: 0.6rem 0; }
+  .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.2rem; }
+  .panel { padding: 1rem 1.3rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  td, th { padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+  td.detail { direction: ltr; text-align: left; color: var(--muted); font-size: 0.85em; overflow-wrap: anywhere; }
+  #probes { font-size: 0.85rem; }
+  .actions { margin-top: 1rem; display: flex; gap: 0.8rem; }
+</style>
+</head>
+<body>
+<!--
+  SELF-TEST HARNESS CONTRACT
+  ==========================
+  The web build of the real engine produces `selftest-bundle.js` and drops it next to this
+  file (app/src/main/assets/www/). The bundle is a classic script (not a module) that defines:
+
+    window.runSelftest = function () : Promise<{
+      passed:  number,                       // count of ok === true
+      failed:  number,                       // count of ok === false
+      results: Array<{ name: string, ok: boolean, detail?: string }>,
+      userAgent: string,                     // navigator.userAgent as seen by the engine
+      intl: { timeZone: string, icuVersion?: string }
+    }>
+
+  Optional: window.SELFTEST_META = { engineVersion: string, builtAt: string }.
+  The promise must settle within 120 s; it must not navigate away or touch /api/*.
+
+  This page then POSTs to /api/selftest-result:
+    { status: 'pass' | 'fail' | 'bundle-missing' | 'bad-bundle' | 'error' | 'timeout',
+      bundle, at, durationMs, userAgent, probes, meta, result?, error? }
+  `probes` are built-in environment checks (Intl / ES features / screen) run even
+  without a bundle. `?bundle=<file>.js` loads a different bundle file (same folder only),
+  e.g. selftest-bundle.example.js to verify the harness itself.
+-->
+<h1>בדיקה עצמית של המנוע בתוך ה-WebView</h1>
+<div id="status">טוען bundle…</div>
+<div class="muted" id="sub"></div>
+
+<div class="grid" style="margin-top:1rem">
+  <section class="panel">
+    <h2 class="muted" style="margin-top:0">תוצאות</h2>
+    <table>
+      <thead><tr><th>בדיקה</th><th>תוצאה</th><th>פירוט</th></tr></thead>
+      <tbody id="results"><tr><td colspan="3" class="muted">—</td></tr></tbody>
+    </table>
+  </section>
+  <section class="panel">
+    <h2 class="muted" style="margin-top:0">יכולות סביבה (תמיד נבדק)</h2>
+    <dl class="kv" id="probes"></dl>
+  </section>
+</div>
+
+<div class="actions">
+  <button id="btnBack" autofocus>חזרה ללוח</button>
+  <button id="btnAgain" class="secondary">הרץ שוב</button>
+</div>
+<div class="muted" id="countdown" style="margin-top:0.6rem"></div>
+
+<script src="common.js"></script>
+<script>
+(function () {
+  'use strict';
+  var S = window.Spike;
+  var $ = function (id) { return document.getElementById(id); };
+  var TIMEOUT_MS = 120000;
+  var started = performance.now();
+
+  // This page is shown inside the TV WebView, so it keeps the native watchdog fed too.
+  S.startHeartbeat('selftest');
+
+  function goBoard() { location.href = 'board.html'; }
+  S.onTvBack(goBoard);
+  $('btnBack').addEventListener('click', goBoard);
+  $('btnAgain').addEventListener('click', function () { location.reload(); });
+
+  // Which bundle: default selftest-bundle.js, or ?bundle=<name>.js from this folder only.
+  var bundle = 'selftest-bundle.js';
+  var m = /[?&]bundle=([\w.-]+\.js)(&|$)/.exec(location.search);
+  if (m) bundle = m[1];
+
+  // ---------------------------------------------------------------- built-in probes
+  function feature(src) {
+    try { return Function('"use strict"; return (' + src + ');')() ? true : false; } catch (e) { return false; }
+  }
+
+  function collectProbes() {
+    var p = {};
+    var ro = {};
+    try { ro = Intl.DateTimeFormat().resolvedOptions(); } catch (e) { /* ignore */ }
+    p.timeZone = ro.timeZone || null;
+    p.locale = ro.locale || null;
+    p.chrome = S.chromeVersion();
+    try {
+      var heb = new Intl.DateTimeFormat('he-IL-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric' });
+      p.hebrewCalendar = heb.resolvedOptions().calendar === 'hebrew';
+      p.hebrewDateSample = heb.format(new Date());
+    } catch (e) {
+      p.hebrewCalendar = false;
+    }
+    p.pluralRulesHe = typeof Intl.PluralRules === 'function';
+    p.relativeTimeFormat = typeof Intl.RelativeTimeFormat === 'function';
+    p.intlLocale = typeof Intl.Locale === 'function';
+    p.optionalChaining = feature('({a:{b:1}})?.a?.b === 1');
+    p.nullish = feature('(null ?? 1) === 1');
+    p.promiseAllSettled = typeof Promise.allSettled === 'function';
+    p.bigint = typeof BigInt === 'function';
+    p.arrayFlat = typeof [].flat === 'function';
+    p.objectFromEntries = typeof Object.fromEntries === 'function';
+    p.structuredClone = typeof structuredClone === 'function';
+    p.webAssembly = typeof WebAssembly === 'object';
+    p.indexedDB = typeof indexedDB !== 'undefined';
+    p.localStorage = (function () {
+      try { localStorage.setItem('__t', '1'); var ok = localStorage.getItem('__t') === '1'; localStorage.removeItem('__t'); return ok; }
+      catch (e) { return false; }
+    })();
+    p.eventSource = typeof EventSource === 'function';
+    p.cssGrid = !!(window.CSS && CSS.supports && CSS.supports('display', 'grid'));
+    p.cssAspectRatio = !!(window.CSS && CSS.supports && CSS.supports('aspect-ratio', '1 / 1'));
+    p.screen = screen.width + 'x' + screen.height + ' @' + window.devicePixelRatio;
+    p.viewport = window.innerWidth + 'x' + window.innerHeight;
+    p.hardwareConcurrency = navigator.hardwareConcurrency || null;
+    p.deviceMemory = navigator.deviceMemory || null;
+    return p;
+  }
+
+  var probes = collectProbes();
+  $('probes').innerHTML = Object.keys(probes).map(function (k) {
+    var v = probes[k];
+    var shown = v === true ? '<span class="ok">✓</span>' : v === false ? '<span class="bad">✗</span>' : S.esc(v);
+    return '<dt dir="ltr">' + S.esc(k) + '</dt><dd dir="ltr">' + shown + '</dd>';
+  }).join('');
+
+  // ---------------------------------------------------------------- run + report
+  function baseReport(status) {
+    return {
+      status: status,
+      bundle: bundle,
+      at: Date.now(),
+      durationMs: Math.round(performance.now() - started),
+      userAgent: navigator.userAgent,
+      probes: probes,
+      meta: window.SELFTEST_META || null
+    };
+  }
+
+  function post(report) {
+    return S.api('/api/selftest-result', { method: 'POST', body: report, timeoutMs: 15000 })
+      .then(function () { $('sub').textContent += ' · נשמר בשרת'; })
+      .catch(function (e) { $('sub').textContent += ' · שמירה נכשלה: ' + e.message; });
+  }
+
+  function showStatus(cls, text) {
+    $('status').className = cls;
+    $('status').textContent = text;
+  }
+
+  function renderResults(results) {
+    if (!results || !results.length) {
+      $('results').innerHTML = '<tr><td colspan="3" class="muted">אין תוצאות</td></tr>';
+      return;
+    }
+    // failures first
+    var sorted = results.slice().sort(function (a, b) { return (a.ok ? 1 : 0) - (b.ok ? 1 : 0); });
+    $('results').innerHTML = sorted.map(function (r) {
+      return '<tr><td dir="ltr">' + S.esc(r.name) + '</td>' +
+        '<td>' + (r.ok ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>') + '</td>' +
+        '<td class="detail">' + S.esc(r.detail || '') + '</td></tr>';
+    }).join('');
+  }
+
+  function autoReturn() {
+    var left = 60;
+    var t = setInterval(function () {
+      left--;
+      $('countdown').textContent = 'חזרה אוטומטית ללוח בעוד ' + left + ' שניות';
+      if (left <= 0) { clearInterval(t); goBoard(); }
+    }, 1000);
+  }
+
+  function run() {
+    if (typeof window.runSelftest !== 'function') {
+      showStatus('bad', 'ה-bundle נטען אבל לא הגדיר window.runSelftest');
+      post(baseReport('bad-bundle')).then(autoReturn);
+      return;
+    }
+    showStatus('warn', 'מריץ…');
+    var timeout = new Promise(function (_, reject) {
+      setTimeout(function () { reject(new Error('timeout after ' + TIMEOUT_MS + ' ms')); }, TIMEOUT_MS);
+    });
+    Promise.race([Promise.resolve().then(function () { return window.runSelftest(); }), timeout])
+      .then(function (res) {
+        res = res || {};
+        var failed = Number(res.failed) || 0;
+        var passed = Number(res.passed) || 0;
+        var report = baseReport(failed === 0 && passed > 0 ? 'pass' : 'fail');
+        report.result = res;
+        renderResults(res.results);
+        if (report.status === 'pass') showStatus('ok', 'עבר ✓ ' + passed + ' בדיקות');
+        else showStatus('bad', 'נכשל ✗ ' + failed + ' מתוך ' + (passed + failed));
+        $('sub').textContent = bundle + ' · ' + report.durationMs + ' ms';
+        return post(report);
+      })
+      .catch(function (e) {
+        var timedOut = /timeout/.test(String(e && e.message));
+        var report = baseReport(timedOut ? 'timeout' : 'error');
+        report.error = String(e && (e.stack || e.message) || e);
+        showStatus('bad', (timedOut ? 'פג זמן: ' : 'שגיאה: ') + (e && e.message));
+        return post(report);
+      })
+      .then(autoReturn);
+  }
+
+  function missing() {
+    showStatus('warn', 'bundle missing – ' + bundle + ' לא נמצא');
+    $('sub').textContent = 'הקובץ ייווצר בהמשך ע״י ה-build של המנוע. נבדקו רק יכולות סביבה.';
+    renderResults([]);
+    post(baseReport('bundle-missing')).then(autoReturn);
+  }
+
+  var s = document.createElement('script');
+  s.src = bundle + '?t=' + Date.now();
+  s.onload = run;
+  s.onerror = missing;
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>

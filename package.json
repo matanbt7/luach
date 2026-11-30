@@ -1,0 +1,26 @@
+{
+  "name": "luach",
+  "private": true,
+  "type": "module",
+  "description": "לוח: synagogue display board (Android TV + Windows), offline-first, halachically careful",
+  "license": "GPL-3.0-or-later",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/web"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -b packages/engine packages/contract packages/server-node",
+    "demo": "node scripts/demo.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "5.7",
+    "vitest": "^5.1.2"
+  }
+}

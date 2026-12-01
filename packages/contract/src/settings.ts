@@ -10,18 +10,28 @@ export const NUSACHIM = ['ashkenaz', 'sefard', 'edot', 'chassidic', 'chabad', 't
 export const ZMANIM_PROFILES = ['gra', 'orHachaim', 'chazonShamayim', 'baalHatanya'] as const;
 export const THEMES = [
   'heichal', 'yerushalayim', 'etz', 'shayish', 'malchut', 'techelet', 'kesef', 'zahav', 'zayit', 'moderni',
+  'shamayim', 'amudim', 'etzNerot', 'damesek',
 ] as const;
+export const LAYOUTS = ['classic', 'modern'] as const;
 
-/** Kinds of day a prayer / shiur applies to. Resolved by the engine's DayContext. */
+/**
+ * Kinds of day a prayer / shiur applies to: exactly the engine's DayType (@luach/engine prayerTimes.ts,
+ * dayTypesFor). The most specific type that matches wins (DAY_TYPE_PRIORITY), per prayer name.
+ * Weekday names let a shul set e.g. an earlier Shacharit on Monday and Thursday.
+ */
 export const DAY_TYPES = [
   'weekday', 'sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday',
-  'shabbat', 'motzash', 'erevYomTov', 'yomTov', 'cholHamoed', 'roshChodesh', 'fast', 'tishaBav',
-  'chanukah', 'purim',
+  'erevShabbat', 'shabbat', 'roshChodesh', 'cholHamoed', 'erevChag', 'chag', 'fast', 'chanukah', 'tishaBav',
+] as const;
+/** Zmanim the engine computes (@luach/engine ZMAN_KEYS); prayer times can be relative to any of them. */
+export const ZMAN_IDS = [
+  'alot', 'misheyakir', 'sunrise', 'shmaMGA', 'shmaGRA', 'tfilaMGA', 'tfilaGRA', 'chatzot', 'minchaGedola',
+  'minchaKetana', 'plag', 'sunset', 'tzeit', 'tzeitRT', 'chatzotNight',
 ] as const;
 export const DayTypeSchema = z.enum(DAY_TYPES);
 
-/** Zman ids are engine names ("sunset", "alotHaShachar", "plagHaMincha"...), not free text. */
-export const ZmanIdSchema = z.string().regex(/^[A-Za-z][A-Za-z0-9_]{0,39}$/, 'zman id: letters/digits, max 40');
+/** Zman ids are the engine's keys ("sunset", "alot", "plag"...), not free text. */
+export const ZmanIdSchema = z.enum(ZMAN_IDS);
 
 // ---------------------------------------------------------------- prayer times
 export const FixedTimeSchema = z.strictObject({
@@ -124,7 +134,7 @@ export const ShabbatSchema = z.strictObject({
 export const ZmanimSchema = z.strictObject({
   shown: z.array(ZmanIdSchema).max(40),
   /** Per-zman correction in minutes (to match the rav's luach). */
-  offsets: z.record(ZmanIdSchema, z.number().int().min(-120).max(120)),
+  offsets: z.partialRecord(ZmanIdSchema, z.number().int().min(-120).max(120)),
 });
 
 export const ScreenSchema = z.strictObject({
@@ -142,6 +152,14 @@ export const ScreenSchema = z.strictObject({
 
 export const DisplaySchema = z.strictObject({
   theme: z.enum(THEMES),
+  /** Main page: 'classic' = prayers at the sides, message board, clock with zmanim, info strip. */
+  layout: z.enum(LAYOUTS),
+  /** Only the main page, no rotation (like a fixed printed board). */
+  singlePage: z.boolean(),
+  /** Seconds per screen on weekdays. */
+  rotateSec: z.number().int().min(5).max(300),
+  /** A fixed line on the message board, e.g. "נא לא לדבר בשעת התפילה וקריאת התורה". */
+  conduct: z.string().max(80).optional(),
   /** Night dimming, pre-set by clock (never by a person or sensor). Both or neither. */
   dimFrom: HhMmSchema.optional(),
   dimTo: HhMmSchema.optional(),
@@ -232,12 +250,12 @@ export function defaultSettings(): SettingsV1 {
       mode: {policy: 'fixed', rotateSec: 90, showClock: false, enterLeadMin: 30, exitLagMin: 10},
     },
     zmanim: {
-      shown: ['alotHaShachar', 'misheyakir', 'sunrise', 'sofZmanShma', 'sofZmanTfilla', 'chatzot', 'minchaGedola', 'plagHaMincha', 'sunset', 'tzeit7083deg'],
+      shown: ['alot', 'misheyakir', 'sunrise', 'shmaMGA', 'shmaGRA', 'tfilaGRA', 'chatzot', 'minchaGedola', 'minchaKetana', 'plag', 'sunset', 'tzeit'],
       offsets: {},
     },
     prayers: [],
     screens: [],
-    display: {theme: 'heichal'},
+    display: {theme: 'heichal', layout: 'classic', singlePage: false, rotateSec: 15, conduct: 'נא לא לדבר בשעת התפילה וקריאת התורה'},
     alerts: {oref: false, areas: []},
   };
 }

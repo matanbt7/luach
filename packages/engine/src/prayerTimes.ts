@@ -19,7 +19,12 @@ import {publicFastOn, tishaBavDay} from './dayContext';
 import {chanukahDay} from './chanukah';
 
 export type DayType = 'weekday' | 'erevShabbat' | 'shabbat' | 'roshChodesh' | 'cholHamoed'
-  | 'erevChag' | 'chag' | 'fast' | 'chanukah' | 'tishaBav';
+  | 'erevChag' | 'chag' | 'fast' | 'chanukah' | 'tishaBav' | WeekdayName;
+/** A plain weekday by name (only on days that are 'weekday': never on Shabbat or Yom Tov). */
+export type WeekdayName = 'sunday' | 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday';
+export const WEEKDAY_NAMES: readonly WeekdayName[] = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday'];
+/** 'weekday' or a weekday name: an ordinary day (Friday's weekday prayers end before Shabbat). */
+export const isPlainWeekday = (t: DayType): boolean => t === 'weekday' || (WEEKDAY_NAMES as readonly string[]).includes(t);
 
 export type PrayerTimeSpec =
   | {type: 'fixed'; at: string}
@@ -45,7 +50,8 @@ export interface ResolvedPrayer {
 
 /** Most specific first. Override with resolvePrayerTimes(..., {priority}). */
 export const DAY_TYPE_PRIORITY: readonly DayType[] = [
-  'tishaBav', 'chag', 'shabbat', 'cholHamoed', 'fast', 'roshChodesh', 'chanukah', 'erevChag', 'erevShabbat', 'weekday',
+  'tishaBav', 'chag', 'shabbat', 'cholHamoed', 'fast', 'roshChodesh', 'chanukah', 'erevChag', 'erevShabbat',
+  'sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'weekday',
 ];
 
 /** Day types of a civil date (its daytime Hebrew date), on the shul's schedule. */
@@ -56,7 +62,7 @@ export function dayTypesFor(civil: Civil, cfg: BoardConfig): DayType[] {
   const chag = chagEventsOn(hd, cfg.il).length > 0;
   const shabbat = hd.getDay() === 6;
   const out: DayType[] = [];
-  if (!chag && !shabbat) out.push('weekday');
+  if (!chag && !shabbat) out.push('weekday', WEEKDAY_NAMES[hd.getDay()]!);
   if (hd.getDay() === 5 && !chag) out.push('erevShabbat');
   if (shabbat) out.push('shabbat');
   if (has(flags.ROSH_CHODESH)) out.push('roshChodesh');

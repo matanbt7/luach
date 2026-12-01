@@ -252,7 +252,23 @@
                     },
                     "zman": {
                       "type": "string",
-                      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,39}$"
+                      "enum": [
+                        "alot",
+                        "misheyakir",
+                        "sunrise",
+                        "shmaMGA",
+                        "shmaGRA",
+                        "tfilaMGA",
+                        "tfilaGRA",
+                        "chatzot",
+                        "minchaGedola",
+                        "minchaKetana",
+                        "plag",
+                        "sunset",
+                        "tzeit",
+                        "tzeitRT",
+                        "chatzotNight"
+                      ]
                     },
                     "offsetMin": {
                       "type": "integer",
@@ -338,14 +354,46 @@
           "type": "array",
           "items": {
             "type": "string",
-            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,39}$"
+            "enum": [
+              "alot",
+              "misheyakir",
+              "sunrise",
+              "shmaMGA",
+              "shmaGRA",
+              "tfilaMGA",
+              "tfilaGRA",
+              "chatzot",
+              "minchaGedola",
+              "minchaKetana",
+              "plag",
+              "sunset",
+              "tzeit",
+              "tzeitRT",
+              "chatzotNight"
+            ]
           }
         },
         "offsets": {
           "type": "object",
           "propertyNames": {
             "type": "string",
-            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,39}$"
+            "enum": [
+              "alot",
+              "misheyakir",
+              "sunrise",
+              "shmaMGA",
+              "shmaGRA",
+              "tfilaMGA",
+              "tfilaGRA",
+              "chatzot",
+              "minchaGedola",
+              "minchaKetana",
+              "plag",
+              "sunset",
+              "tzeit",
+              "tzeitRT",
+              "chatzotNight"
+            ]
           },
           "additionalProperties": {
             "type": "integer",
@@ -378,7 +426,7 @@
           },
           "dayTypes": {
             "minItems": 1,
-            "maxItems": 17,
+            "maxItems": 16,
             "type": "array",
             "items": {
               "type": "string",
@@ -390,16 +438,15 @@
                 "wednesday",
                 "thursday",
                 "friday",
+                "erevShabbat",
                 "shabbat",
-                "motzash",
-                "erevYomTov",
-                "yomTov",
-                "cholHamoed",
                 "roshChodesh",
+                "cholHamoed",
+                "erevChag",
+                "chag",
                 "fast",
-                "tishaBav",
                 "chanukah",
-                "purim"
+                "tishaBav"
               ]
             }
           },
@@ -432,7 +479,23 @@
                   },
                   "zman": {
                     "type": "string",
-                    "pattern": "^[A-Za-z][A-Za-z0-9_]{0,39}$"
+                    "enum": [
+                      "alot",
+                      "misheyakir",
+                      "sunrise",
+                      "shmaMGA",
+                      "shmaGRA",
+                      "tfilaMGA",
+                      "tfilaGRA",
+                      "chatzot",
+                      "minchaGedola",
+                      "minchaKetana",
+                      "plag",
+                      "sunset",
+                      "tzeit",
+                      "tzeitRT",
+                      "chatzotNight"
+                    ]
                   },
                   "offsetMin": {
                     "type": "integer",
@@ -566,8 +629,31 @@
             "kesef",
             "zahav",
             "zayit",
-            "moderni"
+            "moderni",
+            "shamayim",
+            "amudim",
+            "etzNerot",
+            "damesek"
           ]
+        },
+        "layout": {
+          "type": "string",
+          "enum": [
+            "classic",
+            "modern"
+          ]
+        },
+        "singlePage": {
+          "type": "boolean"
+        },
+        "rotateSec": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 300
+        },
+        "conduct": {
+          "type": "string",
+          "maxLength": 80
         },
         "dimFrom": {
           "type": "string",
@@ -579,7 +665,10 @@
         }
       },
       "required": [
-        "theme"
+        "theme",
+        "layout",
+        "singlePage",
+        "rotateSec"
       ],
       "additionalProperties": false
     },

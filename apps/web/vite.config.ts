@@ -8,7 +8,7 @@ export default defineConfig({
   base: './',
   build: {
     target: 'chrome90',
-    rollupOptions: {input: {board: resolve(__dirname, 'board.html'), index: resolve(__dirname, 'index.html')}},
+    rollupOptions: {input: {board: resolve(__dirname, 'board.html'), admin: resolve(__dirname, 'admin.html'), index: resolve(__dirname, 'index.html')}},
   },
   server: {port: 5178, strictPort: true},
 });

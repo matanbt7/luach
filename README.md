@@ -11,6 +11,8 @@
 | [docs/halacha/he/](docs/halacha/he/) | **מסמך ההלכה של המוצר** ([HALACHA.md](docs/halacha/he/HALACHA.md)) + [דף אישור רב](docs/halacha/he/RAV-APPROVAL.md) |
 | [docs/design/](docs/design/DESIGN.md) | שפת עיצוב, טוקנים, [מסכי mockup](https://claude.ai/artifact/9bTeHzbbYmYxCv6bEA69FJ) |
 | [apps/web/](apps/web/) | **אפליקציית הלוח** (Preact + Vite): המסכים, 10 הערכות, מצב שבת/חג, הגדרות והדמיה. הפעלה: `start-demo.cmd` או `npm run demo` ([מדריך](docs/guides/04-hadgama-windows.md)) |
+| [apps/android/](apps/android/README.md) | **אפליקציית הסטרימר**: מעטפת Android TV + שרת המכשיר ב-Kotlin (עובר את כל 31 בדיקות התאימות). APK ב-`dist/` |
+| [apps/windows/](apps/windows/) | התקנה קבועה ב-Windows: `install-windows.cmd` (שירות שעולה בכניסה, Edge במסך מלא) |
 | [apps/android-spike/](apps/android-spike/README.md) | ספייק Android TV (שלב 0): WebView + שרת מקומי + בדיקה עצמית של המנוע. ה-APK נבנה; עוד לא נבדק על מכשיר אמיתי |
 | [lab/selftest/](lab/selftest/) | בדיקה עצמית של המנוע לריצה בתוך ה-WebView של הטלוויזיה (`node lab/selftest/build-selftest.mjs`) |
 

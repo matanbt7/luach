@@ -1,6 +1,6 @@
 // Demo configuration for the board (kept in the browser's localStorage).
 // The real product stores the same choices in the device's settings document (packages/contract).
-import type {BoardConfig, Nusach, PrayerDef, ZmanimProfileName} from '@luach/engine';
+import type {BoardConfig, Nusach, PrayerDef, ZmanKey, ZmanimProfileName} from '@luach/engine';
 import citiesRaw from '../../../data/cities-il.json';
 import type {ThemeId} from './themes';
 
@@ -17,15 +17,37 @@ export interface DemoConfig {
   zmanimProfile: ZmanimProfileName;
   candleMins: number;
   theme: ThemeId;
-  /** fixed: one frozen screen for the whole Shabbat/Yom Tov (default). rotate: slow rotation (rav's approval). */
-  shabbatPolicy: 'fixed' | 'rotate';
+  /** fixed: one frozen screen for the whole Shabbat/Yom Tov (default). rotate: slow rotation (rav's approval).
+   *  off: the screen stays dark for the whole window. */
+  shabbatPolicy: 'fixed' | 'rotate' | 'off';
   /** Running clock on Shabbat: only if the rav allowed it. */
   showClockOnShabbat: boolean;
   /** Seconds per screen on weekdays. */
   rotateSec: number;
   messages: string[];
+  /** main page: 'classic' = the common one-page board (prayers at the sides, clock + zmanim, message board) */
+  layout: 'classic' | 'modern';
+  /** only the main page, no rotation (like a fixed printed board) */
+  singlePage: boolean;
+  /** a fixed conduct line, e.g. "נא לא לדבר בשעת התפילה וקריאת התורה" ('' = none) */
+  conduct: string;
+  mazaltov: string[];
+  shiurim: string[];
   tachanunMinhagDays: 'say' | 'skip';
   prayers: PrayerDef[];
+  // ---- set only when the board runs on the device (from the settings document)
+  /** exact location (a city from the list, or the shul's own coordinates) */
+  location?: {lat: number; lon: number; elevation: number; useElevation: boolean; tzid: string; il: boolean; walledCity: boolean; nameHe: string};
+  omerWord?: 'לעומר' | 'בעומר';
+  /** end of Shabbat: minutes after sunset, or degrees below the horizon (default 8.5 degrees) */
+  havdalah?: {mins: number} | {deg: number};
+  enterLeadMin?: number;
+  exitLagMin?: number;
+  zmanimOffsets?: Partial<Record<ZmanKey, number>>;
+  kiddushLevanaDays?: 3 | 7;
+  showModern?: boolean;
+  /** yahrzeits falling in the coming days (computed from the content document) */
+  memorial?: {name: string; dateText: string; today: boolean}[];
 }
 
 /** Sample prayer schedule. The gabbai replaces it with the shul's real times. */
@@ -35,10 +57,10 @@ export const SAMPLE_PRAYERS: PrayerDef[] = [
   {name: 'מנחה', dayTypes: ['weekday'], time: {type: 'relative', zman: 'sunset', offsetMin: -20, round: 5, roundDir: 'down', weekFixed: true}},
   {name: 'מנחה וקבלת שבת', dayTypes: ['erevShabbat'], time: {type: 'relative', zman: 'sunset', offsetMin: -10, round: 5, roundDir: 'down'}},
   {name: 'ערבית', dayTypes: ['weekday'], time: {type: 'relative', zman: 'tzeit', offsetMin: 0, round: 5, roundDir: 'up', weekFixed: true}},
-  {name: 'ערבית ב׳', dayTypes: ['weekday'], time: {type: 'fixed', at: '20:00'}},
+  {name: 'ערבית ב׳', dayTypes: ['weekday'], time: {type: 'fixed', at: '21:00'}},
   {name: 'שחרית', dayTypes: ['shabbat', 'chag'], time: {type: 'fixed', at: '08:00'}},
   {name: 'מנחה', dayTypes: ['shabbat', 'chag'], time: {type: 'relative', zman: 'sunset', offsetMin: -40, round: 5, roundDir: 'down'}},
-  {name: 'ערבית', dayTypes: ['shabbat'], time: {type: 'relative', zman: 'tzeit', offsetMin: 0, round: 5, roundDir: 'up'}},
+  // (no Motzaei-Shabbat Ma'ariv: "nightfall" is not the end of Shabbat in every method; the board shows "צאת השבת")
 ];
 // Friday has no regular weekday mincha/maariv: the erevShabbat entry above replaces them by day type.
 // (resolvePrayerTimes picks per NAME, so "מנחה"/"ערבית" on Friday are removed in model.ts.)
@@ -55,6 +77,11 @@ export function defaultConfig(): DemoConfig {
     showClockOnShabbat: false,
     rotateSec: 15,
     messages: [],
+    layout: 'classic',
+    singlePage: false,
+    conduct: 'נא לא לדבר בשעת התפילה וקריאת התורה',
+    mazaltov: [],
+    shiurim: [],
     tachanunMinhagDays: 'say',
     prayers: SAMPLE_PRAYERS,
   };
@@ -64,7 +91,8 @@ const KEY = 'luach.demo.config.v1';
 export function loadConfig(): DemoConfig {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return {...defaultConfig(), ...(JSON.parse(raw) as Partial<DemoConfig>)};
+    // prayers are not editable in the demo yet: always the current sample, never a stale saved copy
+    if (raw) return {...defaultConfig(), ...(JSON.parse(raw) as Partial<DemoConfig>), prayers: SAMPLE_PRAYERS};
   } catch { /* private mode / bad JSON: defaults */ }
   return defaultConfig();
 }
@@ -72,7 +100,14 @@ export function saveConfig(c: DemoConfig): void {
   try { localStorage.setItem(KEY, JSON.stringify(c)); } catch { /* ignore */ }
 }
 
+/** Stable id for a city in the list ("kfar-saba"), stored in settings.location.cityId. */
+export const cityId = (c: City): string => c.en.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 export function cityOf(c: DemoConfig): City {
+  if (c.location) {
+    return {he: c.location.nameHe, en: c.cityEn, latitude: c.location.lat, longitude: c.location.lon,
+      elevation: c.location.elevation, tzid: c.location.tzid};
+  }
   return CITIES.find(x => x.en === c.cityEn) ?? CITIES.find(x => x.en === 'Jerusalem')!;
 }
 
@@ -83,14 +118,24 @@ export function suggestedCandleMins(city: City): number {
 
 export function toBoardConfig(c: DemoConfig): BoardConfig {
   const city = cityOf(c);
+  const L = c.location;
   const cfg: BoardConfig = {
-    latitude: city.latitude, longitude: city.longitude, elevation: city.elevation ?? 0, useElevation: true,
-    tzid: city.tzid, il: true, cityName: city.en, nusach: c.nusach, zmanimProfile: c.zmanimProfile,
-    candleLightingMins: c.candleMins, walledCity: city.en === 'Jerusalem',
+    latitude: city.latitude, longitude: city.longitude, elevation: city.elevation ?? 0, useElevation: L ? L.useElevation : true,
+    tzid: city.tzid, il: L ? L.il : true, cityName: city.en, nusach: c.nusach, zmanimProfile: c.zmanimProfile,
+    candleLightingMins: c.candleMins, walledCity: L ? L.walledCity : city.en === 'Jerusalem',
     tachanunMinhagDays: c.tachanunMinhagDays,
   };
-  // Or HaChaim luach: motzaei Shabbat = sunset + 30 minutes (lab/zmanim-profiles.mjs).
-  if (c.zmanimProfile === 'orHachaim') cfg.havdalahMins = 30;
+  if (c.omerWord) cfg.omerWord = c.omerWord;
+  if (c.zmanimOffsets) cfg.zmanimOffsets = c.zmanimOffsets;
+  if (c.kiddushLevanaDays) cfg.kiddushLevanaDays = c.kiddushLevanaDays;
+  if (c.showModern !== undefined) cfg.showModern = c.showModern;
+  if (c.havdalah) {
+    if ('mins' in c.havdalah) cfg.havdalahMins = c.havdalah.mins;
+    else cfg.havdalahDeg = c.havdalah.deg;
+  } else if (c.zmanimProfile === 'orHachaim') {
+    // Or HaChaim luach: motzaei Shabbat = sunset + 30 minutes (lab/zmanim-profiles.mjs).
+    cfg.havdalahMins = 30;
+  }
   return cfg;
 }
 

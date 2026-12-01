@@ -198,16 +198,15 @@
                 "wednesday",
                 "thursday",
                 "friday",
+                "erevShabbat",
                 "shabbat",
-                "motzash",
-                "erevYomTov",
-                "yomTov",
-                "cholHamoed",
                 "roshChodesh",
+                "cholHamoed",
+                "erevChag",
+                "chag",
                 "fast",
-                "tishaBav",
                 "chanukah",
-                "purim"
+                "tishaBav"
               ]
             }
           },
@@ -240,7 +239,23 @@
                   },
                   "zman": {
                     "type": "string",
-                    "pattern": "^[A-Za-z][A-Za-z0-9_]{0,39}$"
+                    "enum": [
+                      "alot",
+                      "misheyakir",
+                      "sunrise",
+                      "shmaMGA",
+                      "shmaGRA",
+                      "tfilaMGA",
+                      "tfilaGRA",
+                      "chatzot",
+                      "minchaGedola",
+                      "minchaKetana",
+                      "plag",
+                      "sunset",
+                      "tzeit",
+                      "tzeitRT",
+                      "chatzotNight"
+                    ]
                   },
                   "offsetMin": {
                     "type": "integer",

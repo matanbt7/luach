@@ -3,7 +3,7 @@
 // exceptions only, and if unsure, don't show.
 import {HDate, gematriya} from '@hebcal/core';
 import {
-  DAYS_HE, chagEventsOn, civilDateIn, civilOfHd, dayContext, fmtTime, fmtTimeRounded, hebDateText, holyWindows, learning, mevarchim, omerFor,
+  DAYS_HE, chagEventsOn, civilDateIn, isPlainWeekday, civilOfHd, dayContext, fmtTime, fmtTimeRounded, hebDateText, holyWindows, learning, mevarchim, omerFor,
   hebcalLocale, resolvePrayerTimes, shabbatReading, shabbatTimes, shabbatTitles, stripNikud, tefillahDisplay, upcomingShabbat, zmanText, zmanimFor,
   type BoardConfig, type Civil, type DayContext, type DisplayItem, type HolyWindow, type ResolvedPrayer, type ZmanKey,
 } from '@luach/engine';
@@ -11,10 +11,10 @@ import {PROFILE_SHORT, cityOf, toBoardConfig, type DemoConfig} from './config';
 
 export interface Row {l: string; v: string; hi?: boolean}
 
-export type ScreenId = 'main' | 'zmanim' | 'prayers' | 'shabbat' | 'today' | 'messages' | 'learning' | 'omer' | 'chanukah';
+export type ScreenId = 'main' | 'zmanim' | 'prayers' | 'shabbat' | 'today' | 'messages' | 'learning' | 'omer' | 'chanukah' | 'memorial';
 export const SCREEN_LABEL: Record<ScreenId, string> = {
   main: 'מסך ראשי', zmanim: 'זמני היום', prayers: 'זמני תפילות', shabbat: 'שבת', today: 'בתפילה היום',
-  messages: 'הודעות', learning: 'לימוד יומי', omer: 'ספירת העומר', chanukah: 'חנוכה',
+  messages: 'הודעות', learning: 'לימוד יומי', omer: 'ספירת העומר', chanukah: 'חנוכה', memorial: 'נר נשמה',
 };
 
 export interface ShabbatInfo {
@@ -46,6 +46,8 @@ export interface BoardModel {
   profileNote: string;
   shabbat: ShabbatInfo;
   tefillah: DisplayItem[];
+  /** tefillah items worth calling out: everything except the routine season pair (see isRoutine) */
+  exceptions: DisplayItem[];
   todayItems: Row[];
   ribbon: string[];
   omer: {label: string; day: number; word: string; text: string; sefira: string} | null;
@@ -54,6 +56,20 @@ export interface BoardModel {
   messages: string[];
   screens: ScreenId[];
   holy: HolyInfo | null;
+  classic: ClassicInfo;
+}
+
+/** Data for the one-page "classic" layout (the common Israeli shul-board arrangement). */
+export interface ClassicInfo {
+  /** 12 zmanim around the clock, market abbreviations (סוזק״ש, צאה״כ) */
+  zmanim: Row[];
+  /** fixed box of today's special reminders: Omer, Chanukah, al hanisim, start of tal/geshem... */
+  reminders: string[];
+  ribbon: string[];
+  conduct: string;
+  mazaltov: string[];
+  shiurim: string[];
+  memorial: {name: string; dateText: string; today: boolean}[];
 }
 
 export interface HolyInfo {
@@ -76,6 +92,10 @@ const ZMAN_LABEL: Record<ZmanKey, string> = {
   minchaGedola: 'מנחה גדולה', minchaKetana: 'מנחה קטנה', plag: 'פלג המנחה', sunset: 'שקיעה', tzeit: 'צאת הכוכבים',
   tzeitRT: 'צאת הכוכבים ר״ת', chatzotNight: 'חצות הלילה',
 };
+const CLASSIC_KEYS: ZmanKey[] = ['alot', 'misheyakir', 'sunrise', 'shmaMGA', 'shmaGRA', 'tfilaGRA', 'chatzot', 'minchaGedola', 'minchaKetana', 'plag', 'sunset', 'tzeit'];
+const CLASSIC_LABEL: Partial<Record<ZmanKey, string>> = {
+  misheyakir: 'טלית ותפילין', shmaMGA: 'סוזק״ש מג״א', shmaGRA: 'סוזק״ש גר״א', tfilaGRA: 'סוז״ת גר״א', tzeit: 'צאה״כ',
+};
 const SHORT_KEYS: ZmanKey[] = ['alot', 'misheyakir', 'sunrise', 'shmaMGA', 'shmaGRA', 'tfilaGRA', 'chatzot', 'minchaGedola', 'plag', 'sunset', 'tzeit'];
 const SHORT_LABEL: Partial<Record<ZmanKey, string>> = {misheyakir: 'טלית ותפילין', shmaMGA: 'סוף ק״ש מג״א', shmaGRA: 'סוף ק״ש גר״א', tfilaGRA: 'סוף זמן תפילה'};
 const ALL_KEYS: ZmanKey[] = ['alot', 'misheyakir', 'sunrise', 'shmaMGA', 'shmaGRA', 'tfilaMGA', 'tfilaGRA', 'chatzot', 'minchaGedola', 'minchaKetana', 'plag', 'sunset', 'tzeit', 'tzeitRT'];
@@ -84,6 +104,15 @@ const LEARNING_LABEL: [keyof ReturnType<typeof learning>, string][] = [
   ['dafYomi', 'דף יומי'], ['mishnaYomi', 'משנה יומית'], ['rambam', 'רמב״ם יומי'], ['nachYomi', 'נ״ך יומי'],
   ['yerushalmi', 'ירושלמי יומי'], ['tehillim', 'תהילים'], ['chofetzChaim', 'חפץ חיים'], ['pirkeiAvot', 'פרקי אבות'],
 ];
+/**
+ * The season pair (משיב הרוח / מוריד הטל, ותן טל ומטר / ותן ברכה) on an ordinary day is the same for
+ * months. Like the boards in the market it is shown ONCE, short, in the bottom strip. It is called
+ * out in full only when it starts or in its first 30 days (emphasis 'start' / 'reminder').
+ */
+const isRoutine = (i: DisplayItem): boolean => (i.id === 'geshem' || i.id === 'talUmatar') && i.emphasis === 'normal';
+const SHORT: Record<string, string> = {'משיב הרוח ומוריד הגשם': 'משיב הרוח', 'ותן טל ומטר לברכה': 'ותן טל ומטר'};
+const shortText = (t: string): string => SHORT[t] ?? t;
+
 const ORD = ['', 'ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שביעי', 'שמיני'];
 
 /** Hebrew numerals with geresh / gershayim (4 -> ד׳, 15 -> ט״ו). */
@@ -112,7 +141,7 @@ function prayersFor(c: DemoConfig, cfg: BoardConfig, civil: Civil): ResolvedPray
   const candles = shabbatTimes(hd.next(), cfg).candleLighting;
   const first = (n: string): string => n.split(/\s+/)[0] ?? n;
   const replaced = new Set(list.filter(p => p.dayType === 'erevShabbat').map(p => first(p.name)));
-  return list.filter(p => p.dayType !== 'weekday' || ((!candles || p.time < candles) && !replaced.has(first(p.name))));
+  return list.filter(p => !isPlainWeekday(p.dayType) || ((!candles || p.time < candles) && !replaced.has(first(p.name))));
 }
 
 function zmanRows(cfg: BoardConfig, civil: Civil, keys: ZmanKey[], labels: Partial<Record<ZmanKey, string>>, now: Date, highlight: boolean): Row[] {
@@ -122,8 +151,11 @@ function zmanRows(cfg: BoardConfig, civil: Civil, keys: ZmanKey[], labels: Parti
     .map(z => ({l: labels[z!.key] ?? ZMAN_LABEL[z!.key], v: zmanText(z!.key, z!.time, cfg.tzid), hi: z!.key === nextKey}));
 }
 
-function currentHolyWindow(now: Date, civilHd: HDate, cfg: BoardConfig): HolyWindow | null {
-  const ws = holyWindows(civilHd.add(-4), civilHd.add(4), cfg, {enterLeadMin: 30, exitLagMin: 10});
+/** Shabbat-mode window options from the settings (the same ones the board posts to the device server). */
+export const holyOpts = (c: DemoConfig): {enterLeadMin: number; exitLagMin: number} => ({enterLeadMin: c.enterLeadMin ?? 30, exitLagMin: c.exitLagMin ?? 10});
+
+function currentHolyWindow(now: Date, civilHd: HDate, cfg: BoardConfig, c: DemoConfig): HolyWindow | null {
+  const ws = holyWindows(civilHd.add(-4), civilHd.add(4), cfg, holyOpts(c));
   return ws.find(w => w.enter <= now && now < w.exit) ?? null;
 }
 
@@ -204,11 +236,14 @@ export function computeModel(now: Date, c: DemoConfig): BoardModel {
 
   // ---- tefillah (effective Hebrew date: after sunset it is already the next day's davening)
   const tefillah = tefillahDisplay(hd, cfg);
+  const exceptions = tefillah.filter(i => !isRoutine(i));
   const todayItems: Row[] = tefillah.map(i => ({l: i.text, v: i.note ?? '', hi: i.emphasis !== 'normal'}));
   if (ctx.kiddushLevanaOpen) todayItems.push({l: 'קידוש לבנה', v: 'אפשר לקדש את הלבנה הלילה'});
+  // the "בתפילה היום" screen rotates in only when there is more than the routine season pair
+  const todayWorthAScreen = exceptions.length > 0 || ctx.kiddushLevanaOpen;
 
   // ---- Omer: at night tonight's count (effective date); by day, the count of the coming night
-  const omerWord = c.nusach === 'ashkenaz' ? 'בעומר' : 'לעומר';
+  const omerWord = c.omerWord ?? (c.nusach === 'ashkenaz' ? 'בעומר' : 'לעומר');
   const omerNight = ctx.afterSunset ? hd : hd.next();
   const om = omerFor(omerNight, omerWord);
   const omer = om ? {label: ctx.afterSunset ? 'ספירת העומר · הלילה' : 'ספירת העומר · הערב סופרים', day: om.day, word: omerWord, text: om.text, sefira: om.sefira} : null;
@@ -236,28 +271,54 @@ export function computeModel(now: Date, c: DemoConfig): BoardModel {
   const learningRows = LEARNING_LABEL.filter(([k]) => L[k]).map(([k, l]) => ({l, v: learningText(k, L[k]!)}));
 
   // ---- ribbon: tefillah exceptions of the day + daf yomi (kept short: it never wraps)
-  const ribbon = [...tefillah.map(i => i.text).slice(0, 3)];
+  // season pair once, short ("משיב הרוח · ותן טל ומטר"), then up to 2 other exceptions, then daf yomi
+  const season = tefillah.filter(i => i.id === 'geshem' || i.id === 'talUmatar').map(i => shortText(i.text));
+  const ribbon = [season.join(' · '), ...exceptions.filter(i => i.id !== 'geshem' && i.id !== 'talUmatar').map(i => i.text).slice(0, 2)].filter(Boolean);
   if (L.dafYomi) ribbon.push(`דף יומי: ${learningText('dafYomi', L.dafYomi)}`);
+
+  // ---- classic one-page layout
+  const reminders: string[] = [];
+  for (const i of tefillah) {
+    if ((i.id === 'geshem' || i.id === 'talUmatar') && i.emphasis !== 'normal') reminders.push(i.note ? `${i.text} · ${i.note}` : i.text);
+    else if (!isRoutine(i) && i.id !== 'geshem' && i.id !== 'talUmatar') reminders.push(i.text);
+  }
+  if (om) reminders.unshift(`${ctx.afterSunset ? 'הלילה' : 'הערב סופרים'}: ${om.short}`);
+  if (chanukah) reminders.unshift(chanukah.title);
+  if (ctx.kiddushLevanaOpen) reminders.push('קידוש לבנה הלילה');
+  // the season pair sits in the bottom strip, unless it is already called out in the reminders (start / first 30 days)
+  const seasonCalledOut = tefillah.some(i => (i.id === 'geshem' || i.id === 'talUmatar') && i.emphasis !== 'normal');
+  const classicRibbon = seasonCalledOut ? [] : [season.join(' · ')];
+  if (L.dafYomi) classicRibbon.push(`הדף היומי: ${learningText('dafYomi', L.dafYomi)}`);
+  if (shabbat.candles) classicRibbon.push(`${shabbat.name}: הדלקת נרות ${shabbat.candles} · צאת השבת ${shabbat.havdalah}`);
+  const classic: ClassicInfo = {
+    zmanim: zmanRows(cfg, zDay, CLASSIC_KEYS, CLASSIC_LABEL, now, true),
+    reminders: [...new Set(reminders)].slice(0, 4),
+    ribbon: classicRibbon.filter(Boolean),
+    conduct: c.conduct, mazaltov: c.mazaltov, shiurim: c.shiurim, memorial: c.memorial ?? [],
+  };
 
   // ---- rotating screens: only what is true and relevant now
   const screens: ScreenId[] = ['main', 'zmanim'];
   if (todayPrayers.length) screens.push('prayers');
   if (dow >= 4 || ctx.mevarchimWeek || shabbat.titles) screens.push('shabbat');
-  if (todayItems.length) screens.push('today');
+  if (todayWorthAScreen) screens.push('today');
   if (omer) screens.push('omer');
   if (chanukah) screens.push('chanukah');
   if (c.messages.length) screens.push('messages');
+  if (c.memorial?.length) screens.push('memorial');
   if (learningRows.length) screens.push('learning');
+  // "one page" (like a fixed board): only the main page, everything else lives in its boxes
+  if (c.singlePage) screens.splice(1);
 
   // ---- holy window (Shabbat / Yom Tov mode)
-  const w = currentHolyWindow(now, civilHd, cfg);
+  const w = currentHolyWindow(now, civilHd, cfg, c);
   const holy = w ? holyInfo(w, c, cfg) : null;
 
   return {
     now, cfg, ctx, timeText: fmtTime(now, cfg.tzid), dayLabel, dateText: hebDateText(hd), cityHe: city.he,
     next, prayersTitle, todayPrayers, shabbatPrayers: shabbat.prayers, zmanimTitle, zmanimShort, zmanimAll,
-    profileNote: `הזמנים לפי ${PROFILE_SHORT[c.zmanimProfile]} · ${city.he}`, shabbat, tefillah, todayItems, ribbon,
-    omer, chanukah, learning: learningRows, messages: c.messages, screens, holy,
+    profileNote: `הזמנים לפי ${PROFILE_SHORT[c.zmanimProfile]} · ${city.he}`, shabbat, tefillah, exceptions, todayItems, ribbon,
+    omer, chanukah, learning: learningRows, messages: c.messages, screens, holy, classic,
   };
 }
 
@@ -280,7 +341,7 @@ function holyInfo(w: HolyWindow, c: DemoConfig, cfg: BoardConfig): HolyInfo {
   const erev = prayersFor(c, cfg, civilOfHd(w.days[0]!.prev())).filter(p => p.dayType === 'erevShabbat' || p.dayType === 'erevChag');
   for (const p of erev) prayers.push({l: p.name, v: p.text});
   for (const d of w.days) {
-    for (const p of prayersFor(c, cfg, civilOfHd(d)).filter(p => p.dayType !== 'weekday')) {
+    for (const p of prayersFor(c, cfg, civilOfHd(d)).filter(p => !isPlainWeekday(p.dayType))) {
       prayers.push({l: (multi ? `${dayWord(d)}: ` : '') + p.name, v: p.text});
     }
   }

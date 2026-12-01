@@ -2,6 +2,7 @@
 // every value comes from the model (engine), nothing is typed into a screen.
 import type {ComponentChildren} from 'preact';
 import type {BoardModel, HolyInfo, Row, ScreenId} from './model';
+import {ClassicPage} from './classic';
 import {Ornament} from './ornaments';
 import type {Theme} from './themes';
 
@@ -88,10 +89,10 @@ function Main({t, m}: {t: Theme; m: BoardModel}) {
             <div style={{fontSize: '30px', color: t.centerMuted}}>{m.next.label}</div>
             <div style={{fontWeight: 900, fontSize: '60px', lineHeight: 1.1, textAlign: 'center'}}>{m.next.text}</div>
           </>}
-          {(centerMsg || m.tefillah.length > 0) && (
+          {(centerMsg || m.exceptions.length > 0) && (
             <div style={{marginTop: 'auto', width: '100%', boxSizing: 'border-box', background: t.msgBg, color: t.msgFg, borderRadius: '18px', border: `3px solid ${t.sep}`, padding: '16px 24px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', textAlign: 'center'}}>
               <span style={{fontFamily: t.title, fontWeight: t.tW, fontSize: '30px', color: t.msgTitle}}>{centerMsg ? 'הודעות הקהילה' : 'בתפילה היום'}</span>
-              <span style={{fontSize: '32px', lineHeight: 1.35}}>{centerMsg ?? m.tefillah.slice(0, 3).map(i => i.text).join(' · ')}</span>
+              <span style={{fontSize: '32px', lineHeight: 1.35}}>{centerMsg ?? m.exceptions.slice(0, 3).map(i => i.text).join(' · ')}</span>
             </div>
           )}
         </Inner>
@@ -284,6 +285,29 @@ function Chanukah({t, m}: {t: Theme; m: BoardModel}) {
   );
 }
 
+function Memorial({t, m}: {t: Theme; m: BoardModel}) {
+  const list = m.classic.memorial;
+  const candle = <svg width="44" height="80" viewBox="0 0 44 80" aria-hidden="true"><path d="M22 4 C30 16 30 24 22 30 C14 24 14 16 22 4 Z" fill="#E8A33A" /><rect x="12" y="32" width="20" height="44" rx="3" fill={t.accent} /></svg>;
+  return (
+    <Frame t={t} r={t.panelR} style={{flex: 1}}>
+      <Inner t={t} r={t.panelR} style={{padding: '22px 60px', alignItems: 'center', gap: '18px'}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: '26px'}}>{candle}<H2 t={t} size={52} pad="6px 44px" mb="0">לעילוי נשמת · אזכרות השבוע</H2>{candle}</div>
+        <div style={{flex: 1, width: '100%', display: 'grid', gridTemplateColumns: `repeat(${Math.min(3, Math.max(1, list.length))}, minmax(0, 1fr))`, gap: '22px', alignContent: 'center'}}>
+          {list.slice(0, 9).map((n, i) => (
+            <div key={i} style={{display: 'flex', padding: '4px', borderRadius: '14px', background: t.frame}}>
+              <div style={{flex: 1, borderRadius: '10px', background: n.today ? t.hiBg : t.panel, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', textAlign: 'center', padding: '18px'}}>
+                <span style={{fontSize: '38px', fontWeight: 700}}>{n.name}</span>
+                <span style={{fontSize: '28px', color: t.muted}}>{n.today ? `היום, ${n.dateText}` : n.dateText}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div style={{fontSize: '30px', color: t.muted}}>ת.נ.צ.ב.ה</div>
+      </Inner>
+    </Frame>
+  );
+}
+
 // ------------------------------------------------------------------ Shabbat / Yom Tov (frozen)
 
 export function HolyScreen({t, h, shulName, m, clock}: {t: Theme; h: HolyInfo; shulName: string; m: BoardModel; clock: string | null}) {
@@ -321,16 +345,17 @@ export function HolyScreen({t, h, shulName, m, clock}: {t: Theme; h: HolyInfo; s
 
 // ------------------------------------------------------------------ stage
 
-export function Stage({t, children}: {t: Theme; children: ComponentChildren}) {
+export function Stage({t, children, pad, gap = '20px'}: {t: Theme; children: ComponentChildren; pad?: string; gap?: string}) {
   return (
     <div dir="rtl" style={{position: 'relative', width: '1920px', height: '1080px', overflow: 'hidden', background: t.bg, color: t.text, fontFamily: t.body}}>
       <Ornament t={t} />
-      <div style={{position: 'absolute', inset: 0, boxSizing: 'border-box', padding: t.pad, display: 'flex', flexDirection: 'column', gap: '20px'}}>{children}</div>
+      <div style={{position: 'absolute', inset: 0, boxSizing: 'border-box', padding: pad ?? t.pad, display: 'flex', flexDirection: 'column', gap}}>{children}</div>
     </div>
   );
 }
 
-export function WeekdayScreen({t, m, screen, shulName}: {t: Theme; m: BoardModel; screen: ScreenId; shulName: string}) {
+export function WeekdayScreen({t, m, screen, shulName, layout = 'modern'}: {t: Theme; m: BoardModel; screen: ScreenId; shulName: string; layout?: 'classic' | 'modern'}) {
+  if (screen === 'main' && layout === 'classic') return <ClassicPage t={t} m={m} shulName={shulName} />;
   const body = {
     main: () => <Main t={t} m={m} />,
     zmanim: () => <Zmanim t={t} m={m} />,
@@ -341,6 +366,7 @@ export function WeekdayScreen({t, m, screen, shulName}: {t: Theme; m: BoardModel
     learning: () => <Learning t={t} m={m} />,
     omer: () => (m.omer ? <Omer t={t} m={m} /> : <Main t={t} m={m} />),
     chanukah: () => (m.chanukah ? <Chanukah t={t} m={m} /> : <Main t={t} m={m} />),
+    memorial: () => <Memorial t={t} m={m} />,
   }[screen];
   return (
     <Stage t={t}>

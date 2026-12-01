@@ -9,23 +9,25 @@ const LON: BoardConfig = {latitude: 51.5074, longitude: -0.1278, tzid: 'Europe/L
 
 const civ = (hd: HDate): Civil => E.civilOfHd(hd);
 const wall = (d: Date, tz: string): number => E.localMinutesOfDay(d, tz);
+/** day types without the weekday name (tested separately in 'weekday names') */
+const noNames = (a: E.DayType[]): E.DayType[] => a.filter(t => !(E.WEEKDAY_NAMES as readonly string[]).includes(t));
 
 const MINCHA_WEEK: PrayerDef = {name: 'מנחה', dayTypes: ['weekday'], time: {type: 'relative', zman: 'sunset', offsetMin: -15, round: 5, weekFixed: true}};
 const MINCHA_DAY: PrayerDef = {name: 'מנחה', dayTypes: ['weekday'], time: {type: 'relative', zman: 'sunset', offsetMin: -15, round: 5}};
 
 describe('dayTypesFor', () => {
   test('examples', () => {
-    expect(E.dayTypesFor({y: 2026, m: 12, d: 4}, TLV)).toEqual(['weekday', 'erevShabbat']); // 24 Kislev: candles tonight, but Chanukah starts tomorrow
-    expect(E.dayTypesFor({y: 2026, m: 12, d: 5}, TLV)).toEqual(['shabbat', 'chanukah']); // 25 Kislev 5787 on Shabbat
-    expect(E.dayTypesFor(civ(new HDate(10, months.TISHREI, 5787)), TLV)).toEqual(['chag', 'fast']);
-    expect(E.dayTypesFor(civ(new HDate(9, months.TISHREI, 5787)), TLV)).toEqual(['weekday', 'erevChag']);
+    expect(noNames(E.dayTypesFor({y: 2026, m: 12, d: 4}, TLV))).toEqual(['weekday', 'erevShabbat']); // 24 Kislev: candles tonight, but Chanukah starts tomorrow
+    expect(noNames(E.dayTypesFor({y: 2026, m: 12, d: 5}, TLV))).toEqual(['shabbat', 'chanukah']); // 25 Kislev 5787 on Shabbat
+    expect(noNames(E.dayTypesFor(civ(new HDate(10, months.TISHREI, 5787)), TLV))).toEqual(['chag', 'fast']);
+    expect(noNames(E.dayTypesFor(civ(new HDate(9, months.TISHREI, 5787)), TLV))).toEqual(['weekday', 'erevChag']);
     expect(E.dayTypesFor(civ(new HDate(17, months.TISHREI, 5787)), TLV)).toContain('cholHamoed');
     expect(E.dayTypesFor(civ(new HDate(16, months.TISHREI, 5787)), TLV)).toContain('cholHamoed');
-    expect(E.dayTypesFor(civ(new HDate(16, months.TISHREI, 5787)), NYC)).toEqual(['chag']); // Sukkot II
-    expect(E.dayTypesFor(civ(E.tishaBavDay(5787)), TLV)).toEqual(['weekday', 'fast', 'tishaBav']);
-    expect(E.dayTypesFor(civ(new HDate(1, months.TEVET, 5787)), TLV)).toEqual(['weekday', 'erevShabbat', 'roshChodesh', 'chanukah']); // Fri 11.12.2026
+    expect(noNames(E.dayTypesFor(civ(new HDate(16, months.TISHREI, 5787)), NYC))).toEqual(['chag']); // Sukkot II
+    expect(noNames(E.dayTypesFor(civ(E.tishaBavDay(5787)), TLV))).toEqual(['weekday', 'fast', 'tishaBav']);
+    expect(noNames(E.dayTypesFor(civ(new HDate(1, months.TEVET, 5787)), TLV))).toEqual(['weekday', 'erevShabbat', 'roshChodesh', 'chanukah']); // Fri 11.12.2026
     // Ta'anit Bechorot is not a public fast; Erev Pesach is erevChag
-    expect(E.dayTypesFor(civ(new HDate(14, months.NISAN, 5787)), TLV)).toEqual(['weekday', 'erevChag']);
+    expect(noNames(E.dayTypesFor(civ(new HDate(14, months.NISAN, 5787)), TLV))).toEqual(['weekday', 'erevChag']);
   });
 });
 
@@ -131,5 +133,35 @@ describe('resolvePrayerTimes', () => {
       }
       expect(n).toBeGreaterThan(2000);
     }
+  });
+});
+
+describe('weekday names', () => {
+  const cfg: BoardConfig = {latitude: 32.175, longitude: 34.90694, elevation: 57, useElevation: true, tzid: 'Asia/Jerusalem', il: true, nusach: 'ashkenaz'};
+  const defs: PrayerDef[] = [
+    {name: 'שחרית', dayTypes: ['weekday'], time: {type: 'fixed', at: '06:30'}},
+    {name: 'שחרית', dayTypes: ['monday', 'thursday'], time: {type: 'fixed', at: '06:15'}},
+    {name: 'שחרית', dayTypes: ['roshChodesh'], time: {type: 'fixed', at: '06:00'}},
+    {name: 'שחרית', dayTypes: ['shabbat'], time: {type: 'fixed', at: '08:00'}},
+  ];
+  const at = (y: number, m: number, d: number): string => E.resolvePrayerTimes(defs, {y, m, d}, cfg)[0]!.text;
+  test('Monday/Thursday beat plain weekday; special days beat weekday names; never on Shabbat', () => {
+    expect(at(2026, 11, 30)).toBe('06:15'); // Monday
+    expect(at(2026, 12, 1)).toBe('06:30');  // Tuesday
+    expect(at(2026, 12, 3)).toBe('06:15');  // Thursday
+    expect(at(2026, 12, 5)).toBe('08:00');  // Shabbat: no weekday name
+    expect(E.dayTypesFor({y: 2026, m: 12, d: 5}, cfg)).not.toContain('saturday');
+    expect(E.dayTypesFor({y: 2026, m: 12, d: 5}, cfg).some(E.isPlainWeekday)).toBe(false);
+    // 1 Tevet 5787 (Rosh Chodesh) is Thursday 10.12.2026? find a Monday/Thursday Rosh Chodesh in the year
+    let hd = new HDate(1, months.TISHREI, 5787);
+    for (let i = 0; i < 385; i++, hd = hd.next()) {
+      const g = hd.greg();
+      const types = E.dayTypesFor({y: g.getFullYear(), m: g.getMonth() + 1, d: g.getDate()}, cfg);
+      if (types.includes('roshChodesh') && (types.includes('monday') || types.includes('thursday')) && !types.includes('chag')) {
+        expect(at(g.getFullYear(), g.getMonth() + 1, g.getDate())).toBe('06:00');
+        return;
+      }
+    }
+    throw new Error('no Monday/Thursday Rosh Chodesh found');
   });
 });

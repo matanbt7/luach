@@ -34,6 +34,16 @@ function scenarios(tzid: string): [string, number][] {
 const label = {display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '16px', fontWeight: 600} as const;
 const input = {font: 'inherit', fontWeight: 400, fontSize: '17px', padding: '8px 10px', borderRadius: '8px', border: '1px solid #C9B98F', background: '#fff', minHeight: '40px'} as const;
 
+/** A one-line-per-item text box, saved on leaving the box (so Enter works while typing). */
+function Lines({label: text, value, max, onSave}: {label: string; value: string[]; max: number; onSave(v: string[]): void}) {
+  return (
+    <label style={label}>{text}
+      <textarea style={{...input, minHeight: '80px'}} value={value.join('\n')}
+        onChange={e => onSave((e.target as HTMLTextAreaElement).value.split('\n').map(x => x.trim()).filter(Boolean).slice(0, max))} />
+    </label>
+  );
+}
+
 export function Settings({cfg, setCfg, now, tzid, simulating, setSimulated, screens, onClose}: Props) {
   const up = (p: Partial<DemoConfig>): void => setCfg({...cfg, ...p});
   const city = cityOf(cfg);
@@ -98,6 +108,21 @@ export function Settings({cfg, setCfg, now, tzid, simulating, setSimulated, scre
               if (Number.isFinite(v) && v >= 5 && v <= 300) up({rotateSec: Math.round(v)});
             }} />
           </label>
+          <div style={{display: 'flex', flexDirection: 'column', gap: '6px'}}>
+            <span style={{fontSize: '16px', fontWeight: 600}}>מבנה המסך הראשי</span>
+            <label style={{...label, flexDirection: 'row', alignItems: 'center', fontWeight: 400}}>
+              <input type="radio" name="layout" checked={cfg.layout === 'classic'} onChange={() => up({layout: 'classic'})} />
+              קלאסי: תפילות בצדדים, לוח הודעות, שעון וזמני היום, פס מידע
+            </label>
+            <label style={{...label, flexDirection: 'row', alignItems: 'center', fontWeight: 400}}>
+              <input type="radio" name="layout" checked={cfg.layout === 'modern'} onChange={() => up({layout: 'modern'})} />
+              מרווח: שעה גדולה במרכז והתפילה הבאה
+            </label>
+            <label style={{...label, flexDirection: 'row', alignItems: 'center', fontWeight: 400}}>
+              <input type="checkbox" checked={cfg.singlePage} onChange={e => up({singlePage: (e.target as HTMLInputElement).checked})} />
+              דף אחד בלבד, בלי החלפת מסכים (תזכורות היום מופיעות בתוך הדף)
+            </label>
+          </div>
           <div style={{fontSize: '14px', color: '#5B6A86'}}>מסכים פעילים עכשיו: {screens.map(s => SCREEN_LABEL[s]).join(' · ')}. מסך מופיע רק כשהוא נכון להיום (עומר בימי הספירה, חנוכה בחנוכה).</div>
         </fieldset>
 
@@ -122,10 +147,16 @@ export function Settings({cfg, setCfg, now, tzid, simulating, setSimulated, scre
           <div style={{fontSize: '14px', color: '#5B6A86'}}>הלוח עובר למצב שבת לבד, 30 דקות לפני הדלקת הנרות, וחוזר 10 דקות אחרי צאת השבת. במצב שבת אין שום תגובה למקשים.</div>
         </fieldset>
 
-        <label style={label}>הודעות הקהילה (שורה לכל הודעה)
-          <textarea style={{...input, minHeight: '100px'}} value={cfg.messages.join('\n')}
-            onInput={e => up({messages: (e.target as HTMLTextAreaElement).value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 8)})} />
-        </label>
+        <fieldset style={{border: '1px solid #E3CF9F', borderRadius: '12px', padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: '10px'}}>
+          <legend style={{fontWeight: 700, padding: '0 6px'}}>תוכן הקהילה</legend>
+          <Lines label="הודעות הקהילה (שורה לכל הודעה)" value={cfg.messages} max={8} onSave={v => up({messages: v})} />
+          <label style={label}>שורה קבועה בלוח ההודעות (ריק = בלי)
+            <input style={input} value={cfg.conduct} maxLength={70} onChange={e => up({conduct: (e.target as HTMLInputElement).value.trim()})} />
+          </label>
+          <Lines label="שהשמחה במעונם (שורה לכל שמחה)" value={cfg.mazaltov} max={3} onSave={v => up({mazaltov: v})} />
+          <Lines label="שיעורי תורה (למשל: דף יומי עם הרב כהן · 20:00)" value={cfg.shiurim} max={5} onSave={v => up({shiurim: v})} />
+          <div style={{fontSize: '14px', color: '#5B6A86'}}>נשמר כשיוצאים מהתיבה.</div>
+        </fieldset>
 
         <fieldset style={{border: '1px solid #E3CF9F', borderRadius: '12px', padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: '10px'}}>
           <legend style={{fontWeight: 700, padding: '0 6px'}}>הדמיית תאריך ושעה</legend>
@@ -143,7 +174,7 @@ export function Settings({cfg, setCfg, now, tzid, simulating, setSimulated, scre
           {simulating && <button type="button" onClick={() => setSimulated(null)} style={{...input, cursor: 'pointer', background: '#13295E', color: '#F8E7A6', border: 0}}>חזרה לשעה האמיתית</button>}
         </fieldset>
 
-        <p style={{margin: 0, fontSize: '14px', color: '#5B6A86'}}>זמני התפילות כאן הם דוגמה (שחרית 06:30, מנחה 20 דקות לפני השקיעה...). עריכה מלאה של זמני תפילה, אזכרות ושיעורים תגיע בממשק הגבאי.</p>
+        <p style={{margin: 0, fontSize: '14px', color: '#5B6A86'}}>זמני התפילות כאן הם דוגמה (שחרית 06:30, מנחה 20 דקות לפני השקיעה, ערבית ב׳ 21:00...). עריכה מלאה של זמני תפילה, אזכרות ושיעורים תגיע בממשק הגבאי.</p>
         <button type="button" onClick={() => { setCfg(defaultConfig()); setSimulated(null); }} style={{...input, cursor: 'pointer'}}>איפוס להגדרות ברירת המחדל</button>
       </div>
     </div>

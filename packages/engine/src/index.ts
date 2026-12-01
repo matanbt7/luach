@@ -33,5 +33,5 @@ export {holyWindows, isMelachaDay, chagEventsOn, motzaei} from './holyWindows';
 export type {HolyWindow, HolyWindowOptions, ExitMethod} from './holyWindows';
 export {dayContext, publicFastOn, tishaBavDay} from './dayContext';
 export type {DayContext} from './dayContext';
-export {resolvePrayerTimes, dayTypesFor, DAY_TYPE_PRIORITY, roundToLocal} from './prayerTimes';
-export type {DayType, PrayerDef, PrayerTimeSpec, ResolvedPrayer} from './prayerTimes';
+export {resolvePrayerTimes, dayTypesFor, DAY_TYPE_PRIORITY, roundToLocal, WEEKDAY_NAMES, isPlainWeekday} from './prayerTimes';
+export type {DayType, PrayerDef, PrayerTimeSpec, ResolvedPrayer, WeekdayName} from './prayerTimes';

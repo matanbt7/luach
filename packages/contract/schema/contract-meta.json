@@ -1,0 +1,149 @@
+{
+  "apiVersion": 1,
+  "defaultPort": 8770,
+  "internalSecretHeader": "X-Luach-Internal",
+  "limits": {
+    "jsonBodyBytes": 1048576,
+    "batchBodyBytes": 1310720,
+    "assetBytes": 5242880,
+    "assetQuotaBytes": 209715200,
+    "maxTokens": 50,
+    "maxSseClients": 32,
+    "sseKeepaliveMs": 15000,
+    "pairCodeTtlMs": 600000,
+    "pairMaxFailuresPerWindow": 5,
+    "pairWindowMs": 60000,
+    "pairLockoutMs": 60000,
+    "pairMaxFailuresPerCode": 10,
+    "docRevisionsKept": 20
+  },
+  "errorStatus": {
+    "VALIDATION": 400,
+    "SCHEMA_TOO_NEW": 400,
+    "HASH_MISMATCH": 400,
+    "PAIR_INVALID": 401,
+    "UNAUTHORIZED": 401,
+    "FORBIDDEN": 403,
+    "NOT_FOUND": 404,
+    "METHOD_NOT_ALLOWED": 405,
+    "REV_CONFLICT": 409,
+    "TOO_LARGE": 413,
+    "UNSUPPORTED_MEDIA": 415,
+    "HOLY_LOCKED": 423,
+    "REV_REQUIRED": 428,
+    "PAIR_RATE_LIMIT": 429,
+    "TOO_MANY": 429,
+    "INTERNAL": 500,
+    "LOCK_UNKNOWN": 503,
+    "QUOTA_EXCEEDED": 507
+  },
+  "assetTypes": [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ],
+  "holy": {
+    "scheduleHorizonMs": 86400000,
+    "maxWindowMs": 345600000,
+    "maxScheduleSpanMs": 34560000000
+  },
+  "docs": {
+    "settings": {
+      "first": 0,
+      "current": 1,
+      "maxBytes": 65536,
+      "empty": {
+        "shul": {
+          "name": "בית הכנסת"
+        },
+        "location": {
+          "source": "city",
+          "cityId": "jerusalem",
+          "lat": 31.778,
+          "lon": 35.2354,
+          "elevation": 754,
+          "useElevation": false,
+          "tzid": "Asia/Jerusalem",
+          "il": true,
+          "walledCity": true
+        },
+        "community": {
+          "profile": "ashkenaz",
+          "zmanimProfile": "gra",
+          "omerWord": "בעומר",
+          "kiddushLevanaDays": 3,
+          "showModern": true,
+          "tachanunNewDays": "community"
+        },
+        "shabbat": {
+          "candleMins": 40,
+          "motzash": {
+            "method": "deg",
+            "value": 8.5
+          },
+          "mode": {
+            "policy": "fixed",
+            "rotateSec": 90,
+            "showClock": false,
+            "enterLeadMin": 30,
+            "exitLagMin": 10
+          }
+        },
+        "zmanim": {
+          "shown": [
+            "alot",
+            "misheyakir",
+            "sunrise",
+            "shmaMGA",
+            "shmaGRA",
+            "tfilaGRA",
+            "chatzot",
+            "minchaGedola",
+            "minchaKetana",
+            "plag",
+            "sunset",
+            "tzeit"
+          ],
+          "offsets": {}
+        },
+        "prayers": [],
+        "screens": [],
+        "display": {
+          "theme": "heichal",
+          "layout": "classic",
+          "singlePage": false,
+          "rotateSec": 15,
+          "conduct": "נא לא לדבר בשעת התפילה וקריאת התורה"
+        },
+        "alerts": {
+          "oref": false,
+          "areas": []
+        }
+      }
+    },
+    "content": {
+      "first": 1,
+      "current": 1,
+      "maxBytes": 524288,
+      "empty": {
+        "messages": [],
+        "yahrzeits": [],
+        "shiurim": [],
+        "refuah": [],
+        "donors": [],
+        "donationQr": [],
+        "mazaltov": []
+      }
+    },
+    "wizard": {
+      "first": 1,
+      "current": 1,
+      "maxBytes": 65536,
+      "empty": {
+        "step": 0,
+        "draft": {},
+        "updatedBy": "tv"
+      }
+    }
+  }
+}

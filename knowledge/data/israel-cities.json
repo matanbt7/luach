@@ -442,18 +442,6 @@
   "hebcalDefaultCandleMins": 20
  },
  {
-  "he": "אריאל",
-  "en": "Jerusalem",
-  "geonameid": 281184,
-  "latitude": 31.76904,
-  "longitude": 35.21633,
-  "elevation": 786,
-  "tzid": "Asia/Jerusalem",
-  "district": "Jerusalem",
-  "hebcalDefaultCandleMins": 20,
-  "candleMinsMako": 18
- },
- {
   "he": "טבריה",
   "en": "Tiberias",
   "geonameid": 293322,

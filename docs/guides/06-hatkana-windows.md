@@ -4,7 +4,7 @@
 
 ## מה צריך
 - מחשב Windows 10 או 11, מחובר לטלוויזיה או למסך (HDMI).
-- הקובץ **`LuachSetup.exe`** (קובץ אחד, כ-30MB). **לא צריך להתקין Node.js ולא צריך אינטרנט.**
+- הקובץ **`LuachSetup.exe`** (קובץ אחד, כ-30MB). הורדה: https://github.com/matanbt7/luach/releases/latest/download/LuachSetup.exe. **לא צריך להתקין Node.js, ואחרי ההורדה לא צריך אינטרנט.**
 - Microsoft Edge (מותקן בכל Windows).
 
 ## התקנה

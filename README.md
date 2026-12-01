@@ -1,5 +1,8 @@
 # לוח בית כנסת: מאגר ידע, מנוע מאומת וסקילים
 
+**הורדה:** [מחשב Windows: LuachSetup.exe](https://github.com/matanbt7/luach/releases/latest/download/LuachSetup.exe) · [סטרימר: luach-tv.apk](https://github.com/matanbt7/luach/releases/latest/download/luach-tv.apk) · [התחלה מהירה](docs/guides/00-hatchala-mehira.md)
+
+
 מטרה: לבנות לוח דיגיטלי לבית כנסת שמציג **רק מידע נכון**: תאריך עברי, זמני היום (גם בכפר סבא, בבית שאן ובכל עיר), שבת, פרשה והפטרה לפי נוסח, ברכת החודש והמולד, עומר, שינויי תפילה, לימוד יומי, אזכרות והילולות, לפי מנהג אשכנז, ספרד או חב"ד.
 
 ## מה יש כאן

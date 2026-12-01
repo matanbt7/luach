@@ -26,6 +26,8 @@ const MIME: Record<string, string> = {
   ttf: 'font/ttf',
   otf: 'font/otf',
   wasm: 'application/wasm',
+  // the TV app, served by a shul PC for installing streamers on the same network
+  apk: 'application/vnd.android.package-archive',
 };
 
 export function mimeFor(file: string): string {

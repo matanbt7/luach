@@ -1,5 +1,5 @@
 // Admin pages: prayers, content, settings, device. Each page edits a copy and saves the whole document.
-import {useMemo, useState} from 'preact/hooks';
+import {useEffect, useMemo, useState} from 'preact/hooks';
 import {
   LAYOUTS, THEMES, ZMAN_IDS, defaultContent, type ContentV1, type PrayerDef, type SettingsV1,
 } from '@luach/contract';
@@ -286,6 +286,11 @@ export function DevicePage({ctx}: {ctx: Ctx}) {
   const [tokens, setTokens] = useState<Awaited<ReturnType<typeof api.tokens>> | null>(null);
   const tz = ctx.docs.settings?.data.location.tzid ?? 'Asia/Jerusalem';
   const skewMin = Math.round((ctx.info.now - Date.now()) / 60000);
+  // a shul PC (Windows installer) also serves the TV app for streamers on the same network
+  const [tvApk, setTvApk] = useState<boolean | null>(null);
+  useEffect(() => { fetch('tv.apk', {method: 'HEAD', cache: 'no-store'}).then(r => setTvApk(r.ok)).catch(() => setTvApk(false)); }, []);
+  const lan = ctx.info.lanAddresses.find(a => /^\d+\.\d+\.\d+\.\d+$/.test(a));
+  const tvUrl = lan ? `http://${lan}:${ctx.info.port}/tv.apk` : '';
   const backup = (): void => {
     const blob = new Blob([JSON.stringify({app: 'luach', exportedAt: new Date().toISOString(), docs: ctx.docs}, null, 2)], {type: 'application/json'});
     const a = document.createElement('a');
@@ -323,6 +328,21 @@ export function DevicePage({ctx}: {ctx: Ctx}) {
         <Btn kind="secondary" onClick={backup}>הורדת גיבוי</Btn>
         <Field label="שחזור מקובץ גיבוי"><input type="file" accept="application/json,.json" onChange={e => { const f = (e.target as HTMLInputElement).files?.[0]; if (f) void restore(f); }} /></Field>
       </Card>
+      {tvApk && tvUrl && (
+        <Card title="התקנת הלוח על סטרימר">
+          <p style={{margin: 0, fontSize: '15px', lineHeight: 1.6}}>המחשב הזה מגיש את אפליקציית הלוח לסטרימרים באותה רשת. בלי להקליד בשלט:</p>
+          <ol style={{margin: 0, paddingInlineStart: '20px', fontSize: '15px', lineHeight: 1.7}}>
+            <li>בסטרימר: חיפוש קולי <b>Downloader</b>, והתקנה (חינם).</li>
+            <li>בטלפון: אפליקציית השלט של הסטרימר (<b>Google TV</b> או <b>Amazon Fire TV</b>), שיש בה מקלדת של הטלפון.</li>
+            <li>ב-Downloader מקלידים מהטלפון את הכתובת:</li>
+          </ol>
+          <div dir="ltr" style={{fontSize: '20px', fontWeight: 800, background: C.soft, borderRadius: '10px', padding: '10px', textAlign: 'center', userSelect: 'all'}}>{tvUrl}</div>
+          <p style={{margin: 0, fontSize: '14px', color: C.muted, lineHeight: 1.5}}>
+            אחר כך: "התקנה". אם הסטרימר שואל, מאשרים ל-Downloader להתקין אפליקציות.
+            נשאר רק לפתוח את "לוח בית הכנסת" ולסרוק את ה-QR שעל המסך.
+          </p>
+        </Card>
+      )}
       <Card title="מסך הלוח">
         <a href="board.html" style={{color: C.navy, fontSize: '17px'}}>פתיחת מסך הלוח בדפדפן הזה</a>
       </Card>

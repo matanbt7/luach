@@ -6,7 +6,7 @@
 > - האם האפליקציה עולה לבד אחרי הדלקה
 > - מה קורה לשעון בהפסקת חשמל
 >
-> הקובץ: `apps/android-spike/app/build/outputs/apk/debug/app-debug.apk`. את כלי ההתקנה (adb) כבר התקנתי במחשב הזה.
+> הקובץ: `apps/android-spike/app/build/outputs/apk/debug/app-debug.apk`. הפקודות רצות מתיקיית הפרויקט.
 
 ## שלב 1: להפעיל מצב מפתחים בסטרימר
 **Fire TV:**
@@ -43,7 +43,7 @@
 
 ## שלב 3: להתקין
 ```powershell
-& "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" install -r "C:\Users\matan\Documents\MAtan\770\apps\android-spike\app\build\outputs\apk\debug\app-debug.apk"
+& "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" install -r "apps\android-spike\app\build\outputs\apk\debug\app-debug.apk"
 ```
 כדי שהאפליקציה תעלה לבד אחרי הדלקה, צריך לתת לה הרשאת "הצגה מעל אפליקציות":
 ```powershell

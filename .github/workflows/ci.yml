@@ -1,0 +1,33 @@
+# Runs on every push and pull request: both partners push to main, so a red run means fix or revert now.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install
+        run: |
+          npm ci
+          npm ci --prefix lab
+      - name: Typecheck
+        run: |
+          npm run typecheck
+          npx tsc --noEmit -p apps/web
+      - name: Tests (engine, contract, server, conformance, web)
+        run: npm test
+      - name: Board builds
+        run: npm run build -w @luach/web

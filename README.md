@@ -1,5 +1,8 @@
 # לוח בית כנסת: מאגר ידע, מנוע מאומת וסקילים
 
+> **חדשים בפרויקט? מתחילים ב-[START-HERE.md](START-HERE.md)** · [English](START-HERE.en.md) · [מצב הפרויקט](PROJECT-STATUS.md) · [ארכיטקטורה](docs/ARCHITECTURE.md) · [איך תורמים](CONTRIBUTING.md)
+
+
 **הורדה:** [מחשב Windows: LuachSetup.exe](https://github.com/matanbt7/luach/releases/latest/download/LuachSetup.exe) · [סטרימר: luach-tv.apk](https://github.com/matanbt7/luach/releases/latest/download/luach-tv.apk) · [התחלה מהירה](docs/guides/00-hatchala-mehira.md)
 
 

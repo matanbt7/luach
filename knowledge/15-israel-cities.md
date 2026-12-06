@@ -1,7 +1,7 @@
 # 15 · ערים בישראל: מיקום, גובה, מנהג הדלקת נרות (כפר סבא, בית שאן ועוד 83)
 
 ## הנתונים
-- [data/israel-cities.json](data/israel-cities.json): **85 יישובים**: שם עברי, geonameid, קו רוחב/אורך, **גובה** (מ-hebcal/GeoNames), אזור זמן, מחוז, `hebcalDefaultCandleMins`, `candleMinsMako` (מנהג שנמדד מטבלת mako), `elevationApprox`/`note` ליישובים מתחת לפני הים.
+- [data/israel-cities.json](data/israel-cities.json): **84 יישובים** (אריאל הוסרה עד אימות, ראו 13-pitfalls): שם עברי, geonameid, קו רוחב/אורך, **גובה** (מ-hebcal/GeoNames), אזור זמן, מחוז, `hebcalDefaultCandleMins`, `candleMinsMako` (מנהג שנמדד מטבלת mako), `elevationApprox`/`note` ליישובים מתחת לפני הים.
 - נבנה ע"י `lab/fetch-cities.mjs` (API ציבורי של hebcal.com). אפשר להוסיף ערים: לחפש `https://www.hebcal.com/complete?q=<שם באנגלית>`, ואז `.../shabbat?cfg=json&geonameid=<id>` נותן lat/lon/elevation.
 - חסרים במאגר (לא נמצאו בחיפוש hebcal): ביתר עילית, עמנואל, קריית ארבע, שילה, צור הדסה. להוסיף ידנית מקואורדינטות של בית הכנסת.
 - **עדיף תמיד את הקואורדינטות של בית הכנסת עצמו** (מפות גוגל) על פני מרכז העיר. ההבדל בתוך עיר בינונית הוא שניות, אבל בעיר גדולה/הררית יותר.
